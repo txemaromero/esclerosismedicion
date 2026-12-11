@@ -1,0 +1,74 @@
+h1 {
+  font-size: 1.6rem;
+  color: var(--em-brand);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  h2 {
+    font-size: 1.3rem;
+    margin: 0;
+  }
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr minmax(160px, 220px) minmax(160px, 220px) auto;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0 0.5rem;
+
+  ion-searchbar {
+    padding: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .filters {
+    grid-template-columns: 1fr 1fr auto;
+
+    ion-searchbar {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.count {
+  color: var(--ion-color-medium-shade);
+  margin: 0.5rem 0;
+}
+
+.patients {
+  border-radius: var(--em-radius);
+  // Leave room for the floating button.
+  margin-bottom: 5rem;
+
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+}
+
+ion-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.85rem;
+  white-space: normal;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.pending,
+.discharged {
+  margin-top: 0.35rem;
+}

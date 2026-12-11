@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" role="img" aria-labelledby="t">
+  <title id="t">Espacio para el logotipo del hospital</title>
+  <!-- Placeholder: replace with the hospital's licensed logo (same file name or literals). -->
+  <rect x="2" y="2" width="216" height="60" rx="10" fill="#ffffff" stroke="#9aa5a7" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="110" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#5f6b6d">Logotipo del</text>
+  <text x="110" y="47" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#5f6b6d">hospital</text>
+</svg>

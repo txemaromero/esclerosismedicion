@@ -1,0 +1,24 @@
+# Keep the build context small and free of secrets and local data.
+**/node_modules
+**/dist
+**/www
+**/www-e2e
+**/.angular
+**/coverage
+**/*.tsbuildinfo
+**/*.log
+.git
+.github
+.husky
+.data
+backups
+playwright-report
+test-results
+e2e
+docs
+docker/certs
+.env
+.env.*
+!.env.example
+apps/frontend/android
+apps/frontend/ios

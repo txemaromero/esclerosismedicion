@@ -1,0 +1,59 @@
+<div class="bvmt">
+  @if (phase() === 'memorize') {
+    <div class="header">
+      <p class="em-readable">{{ t.memorize }}</p>
+      <p class="seconds" role="timer">{{ secondsLeft() }}</p>
+    </div>
+    <div class="grid">
+      @for (cell of cells(); track cell.id) {
+        <div class="cell"><img [src]="cell.file" alt="" /></div>
+      }
+    </div>
+  } @else {
+    <p class="em-readable header">{{ t.draw }}</p>
+    <div class="tools" role="toolbar">
+      <ion-button
+        [fill]="tool() === 'pencil' ? 'solid' : 'outline'"
+        [attr.aria-pressed]="tool() === 'pencil'"
+        (click)="selectTool('pencil')"
+      >
+        <ion-icon slot="start" name="brush-outline" aria-hidden="true" />
+        {{ t.pencil }}
+      </ion-button>
+      <ion-button
+        [fill]="tool() === 'eraser' ? 'solid' : 'outline'"
+        [attr.aria-pressed]="tool() === 'eraser'"
+        (click)="selectTool('eraser')"
+      >
+        {{ t.eraser }}
+      </ion-button>
+      <ion-button fill="outline" color="danger" (click)="clearAll()">
+        <ion-icon slot="start" name="trash-outline" aria-hidden="true" />
+        {{ t.clearAll }}
+      </ion-button>
+    </div>
+    <div class="grid" [class.erasing]="tool() === 'eraser'">
+      @for (cell of cells(); track cell.id; let i = $index) {
+        <div class="cell">
+          <canvas
+            #canvas
+            [attr.aria-label]="t.canvas(i + 1)"
+            role="img"
+            (pointerdown)="onPointerDown($event, canvas)"
+            (pointermove)="onPointerMove($event, canvas)"
+            (pointerup)="onPointerUp($event)"
+            (pointercancel)="onPointerUp($event)"
+          ></canvas>
+        </div>
+      }
+    </div>
+    <ion-button
+      expand="block"
+      class="em-big-button"
+      [disabled]="phase() === 'sending'"
+      (click)="send()"
+    >
+      {{ t.send }}
+    </ion-button>
+  }
+</div>

@@ -1,0 +1,24 @@
+.login {
+  max-width: 520px;
+  padding-top: 1rem;
+}
+
+h1 {
+  font-size: 1.6rem;
+  color: var(--em-brand);
+}
+
+.help {
+  color: var(--ion-color-medium-shade);
+}
+
+ion-list {
+  border-radius: var(--em-radius);
+  margin: 1.5rem 0;
+}
+
+ion-input {
+  font-size: 1.15rem;
+  --padding-top: 0.6rem;
+  --padding-bottom: 0.6rem;
+}

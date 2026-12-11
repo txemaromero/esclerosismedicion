@@ -1,0 +1,146 @@
+.sdmt {
+  max-width: 820px;
+  margin: 0 auto;
+  // Room for the time bar and the keypad.
+  padding-bottom: 6rem;
+}
+
+.key {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  border: 3px solid #111;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  margin-bottom: 1.25rem;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.key-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-right: 1px solid #b0bec5;
+  padding: 0.35rem 0;
+
+  &:last-child {
+    border-right: 0;
+  }
+
+  img {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.key-number {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.symbols,
+.answers {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+}
+
+.symbols {
+  background: #d6e8f7;
+  border-top: 2px solid #111;
+}
+
+.symbol-cell {
+  display: flex;
+  justify-content: center;
+  padding: 0.3rem 0;
+  border-right: 1px solid #9bb8d0;
+
+  img {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+.answers {
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid #111;
+}
+
+.answer-cell {
+  min-height: 44px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  background: #fff;
+  border: 1px solid #cfd8dc;
+  color: #111;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+    color: #111;
+  }
+
+  &.next {
+    background: #fff8d6;
+    border: 3px solid var(--ion-color-primary);
+  }
+
+  &.editable {
+    border: 2px dashed var(--ion-color-primary);
+  }
+
+  &.active {
+    background: var(--ion-color-primary);
+    color: #fff;
+  }
+}
+
+.keypad {
+  position: fixed;
+  left: 50%;
+  bottom: 4.5rem;
+  transform: translateX(-50%);
+  z-index: 20;
+  width: min(360px, 94vw);
+  padding: 1rem;
+  background: #fff;
+  border-radius: var(--em-radius);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.keypad-title {
+  margin: 0 0 0.75rem;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.key-button {
+  min-height: var(--em-touch-target);
+  font-size: 1.6rem;
+  font-weight: 700;
+  border-radius: 12px;
+  border: 0;
+  background: var(--ion-color-secondary);
+  color: var(--ion-color-secondary-contrast);
+  cursor: pointer;
+}
+
+.close {
+  width: 100%;
+  margin-top: 0.75rem;
+  min-height: 44px;
+  font-size: 1rem;
+  border: 1px solid #b0bec5;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}

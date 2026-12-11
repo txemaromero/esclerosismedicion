@@ -1,0 +1,99 @@
+.jlo {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.counter {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--em-brand);
+  white-space: nowrap;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+// The whole item (fragments, fan and CONTINUAR) fits on one screen without scrolling.
+.fragments {
+  max-height: 22vh;
+}
+
+.box {
+  fill: #fff;
+  stroke: #cfd8dc;
+  stroke-width: 2;
+}
+
+.fragment {
+  stroke: #d32f2f;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.fan {
+  margin-top: 0.5rem;
+  max-height: 42vh;
+  touch-action: manipulation;
+}
+
+.line {
+  cursor: pointer;
+  outline: none;
+
+  .visible {
+    stroke: #111;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  .hit {
+    stroke: transparent;
+    stroke-width: 26;
+    pointer-events: stroke;
+  }
+
+  .number {
+    font-size: 15px;
+    font-weight: 700;
+    fill: #111;
+    text-anchor: middle;
+    dominant-baseline: middle;
+  }
+
+  &.selected {
+    .visible {
+      stroke: #d32f2f;
+      stroke-width: 6;
+    }
+
+    .number {
+      fill: #d32f2f;
+    }
+  }
+
+  &:focus-visible .visible {
+    stroke: var(--ion-color-primary);
+    stroke-width: 6;
+  }
+}
+
+.origin {
+  fill: #111;
+}
+
+.warning {
+  color: var(--ion-color-danger);
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: center;
+}

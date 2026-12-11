@@ -1,0 +1,31 @@
+{
+  "name": "@esclerosismedicion/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Types, zod schemas, test configuration and pure scoring algorithms shared by frontend and backend.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/simulate.d.ts",
+      "default": "./dist/testing/simulate.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

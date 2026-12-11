@@ -1,0 +1,63 @@
+<div class="jlo">
+  <div class="top">
+    <p class="instruction em-readable">{{ t.instruction }}</p>
+    <p class="counter" aria-live="polite">{{ counter() }}</p>
+  </div>
+
+  <svg class="fragments" viewBox="0 0 400 160" role="img" [attr.aria-label]="t.fragments">
+    <rect x="20" y="10" width="180" height="140" rx="12" class="box" />
+    <rect x="200" y="10" width="180" height="140" rx="12" class="box" />
+    @for (segment of fragments(); track $index) {
+      <line
+        [attr.x1]="segment.x1"
+        [attr.y1]="segment.y1"
+        [attr.x2]="segment.x2"
+        [attr.y2]="segment.y2"
+        class="fragment"
+      />
+    }
+  </svg>
+
+  <svg class="fan" viewBox="0 0 400 240" role="group" [attr.aria-label]="t.fan">
+    @for (line of lines; track line) {
+      @let segment = lineSegment(line);
+      @let label = labelPosition(line);
+      <g
+        class="line"
+        [class.selected]="isSelected(line)"
+        role="checkbox"
+        tabindex="0"
+        [attr.aria-checked]="isSelected(line)"
+        [attr.aria-label]="t.line(line)"
+        (click)="toggle(line)"
+        (keydown)="onKey($event, line)"
+      >
+        <line
+          [attr.x1]="segment.x1"
+          [attr.y1]="segment.y1"
+          [attr.x2]="segment.x2"
+          [attr.y2]="segment.y2"
+          class="visible"
+        />
+        <!-- Wide invisible line: an easy target for imprecise hand movements. -->
+        <line
+          [attr.x1]="segment.x1"
+          [attr.y1]="segment.y1"
+          [attr.x2]="segment.x2"
+          [attr.y2]="segment.y2"
+          class="hit"
+        />
+        <text [attr.x]="label.x" [attr.y]="label.y" class="number">{{ line }}</text>
+      </g>
+    }
+    <circle cx="200" cy="215" r="5" class="origin" />
+  </svg>
+
+  @if (warning()) {
+    <p class="warning" role="alert">{{ t.selectTwo }}</p>
+  }
+
+  <ion-button expand="block" class="em-big-button continue" (click)="continue()">
+    {{ t.continue }}
+  </ion-button>
+</div>

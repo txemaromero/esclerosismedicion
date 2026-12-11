@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t">
+  <title id="t">esclerosismedicion</title>
+  <!-- Provisional original logo: a network of connected nodes inside a circle. -->
+  <circle cx="60" cy="60" r="56" fill="#e3f1f6" stroke="#1b7f86" stroke-width="4"/>
+  <g stroke="#1b7f86" stroke-width="3" stroke-linecap="round">
+    <line x1="34" y1="44" x2="60" y2="30"/>
+    <line x1="60" y1="30" x2="86" y2="46"/>
+    <line x1="34" y1="44" x2="46" y2="72"/>
+    <line x1="86" y1="46" x2="76" y2="76"/>
+    <line x1="46" y1="72" x2="76" y2="76"/>
+    <line x1="60" y1="30" x2="60" y2="56"/>
+    <line x1="60" y1="56" x2="46" y2="72"/>
+    <line x1="60" y1="56" x2="76" y2="76"/>
+    <line x1="60" y1="96" x2="46" y2="72" stroke-dasharray="4 5"/>
+    <line x1="60" y1="96" x2="76" y2="76"/>
+  </g>
+  <g fill="#ffffff" stroke="#1b7f86" stroke-width="3">
+    <circle cx="34" cy="44" r="7"/>
+    <circle cx="60" cy="30" r="7"/>
+    <circle cx="86" cy="46" r="7"/>
+    <circle cx="60" cy="56" r="7" fill="#7cc4a4"/>
+    <circle cx="46" cy="72" r="7"/>
+    <circle cx="76" cy="76" r="7"/>
+    <circle cx="60" cy="96" r="7" fill="#7cc4a4"/>
+  </g>
+</svg>

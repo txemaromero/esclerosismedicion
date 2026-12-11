@@ -1,0 +1,344 @@
+{
+  "description": "CLNT-II stimuli. PROVISIONAL ORIGINAL MATERIAL for development: replace images and answers with the material validated by the hospital. 'image' is relative to the frontend assets folder. 'answer' is the expected word (its first letter is the hint); 'acceptedAnswers' lists synonyms and inflections also scored as correct. Matching ignores case, accents, articles and filler words.",
+  "version": 1,
+  "items": [
+    {
+      "id": "cuerpo-mano",
+      "category": "cuerpo",
+      "question": "¿Qué parte del cuerpo es esta?",
+      "image": "assets/clnt/images/cuerpo-mano.svg",
+      "answer": "mano",
+      "acceptedAnswers": ["manos"]
+    },
+    {
+      "id": "cuerpo-pie",
+      "category": "cuerpo",
+      "question": "¿Qué parte del cuerpo es esta?",
+      "image": "assets/clnt/images/cuerpo-pie.svg",
+      "answer": "pie",
+      "acceptedAnswers": ["pies"]
+    },
+    {
+      "id": "cuerpo-ojo",
+      "category": "cuerpo",
+      "question": "¿Qué parte del cuerpo es esta?",
+      "image": "assets/clnt/images/cuerpo-ojo.svg",
+      "answer": "ojo",
+      "acceptedAnswers": ["ojos"]
+    },
+    {
+      "id": "cuerpo-oreja",
+      "category": "cuerpo",
+      "question": "¿Qué parte del cuerpo es esta?",
+      "image": "assets/clnt/images/cuerpo-oreja.svg",
+      "answer": "oreja",
+      "acceptedAnswers": ["orejas", "oído"]
+    },
+    {
+      "id": "cuerpo-nariz",
+      "category": "cuerpo",
+      "question": "¿Qué parte del cuerpo es esta?",
+      "image": "assets/clnt/images/cuerpo-nariz.svg",
+      "answer": "nariz",
+      "acceptedAnswers": []
+    },
+    {
+      "id": "cuerpo-boca",
+      "category": "cuerpo",
+      "question": "¿Qué parte del cuerpo es esta?",
+      "image": "assets/clnt/images/cuerpo-boca.svg",
+      "answer": "boca",
+      "acceptedAnswers": ["labios"]
+    },
+    {
+      "id": "cuerpo-diente",
+      "category": "cuerpo",
+      "question": "¿Qué parte del cuerpo es esta?",
+      "image": "assets/clnt/images/cuerpo-diente.svg",
+      "answer": "diente",
+      "acceptedAnswers": ["dientes", "muela"]
+    },
+    {
+      "id": "cuerpo-dedo",
+      "category": "cuerpo",
+      "question": "¿Qué parte del cuerpo es esta?",
+      "image": "assets/clnt/images/cuerpo-dedo.svg",
+      "answer": "dedo",
+      "acceptedAnswers": ["dedos"]
+    },
+    {
+      "id": "naturaleza-sol",
+      "category": "naturaleza_objetos",
+      "question": "¿Qué es esto?",
+      "image": "assets/clnt/images/naturaleza-sol.svg",
+      "answer": "sol",
+      "acceptedAnswers": []
+    },
+    {
+      "id": "naturaleza-luna",
+      "category": "naturaleza_objetos",
+      "question": "¿Qué es esto?",
+      "image": "assets/clnt/images/naturaleza-luna.svg",
+      "answer": "luna",
+      "acceptedAnswers": []
+    },
+    {
+      "id": "naturaleza-nube",
+      "category": "naturaleza_objetos",
+      "question": "¿Qué es esto?",
+      "image": "assets/clnt/images/naturaleza-nube.svg",
+      "answer": "nube",
+      "acceptedAnswers": ["nubes"]
+    },
+    {
+      "id": "naturaleza-rayo",
+      "category": "naturaleza_objetos",
+      "question": "¿Qué es esto?",
+      "image": "assets/clnt/images/naturaleza-rayo.svg",
+      "answer": "rayo",
+      "acceptedAnswers": ["relámpago"]
+    },
+    {
+      "id": "naturaleza-arcoiris",
+      "category": "naturaleza_objetos",
+      "question": "¿Qué es esto?",
+      "image": "assets/clnt/images/naturaleza-arcoiris.svg",
+      "answer": "arcoíris",
+      "acceptedAnswers": ["arco iris"]
+    },
+    {
+      "id": "objeto-llave",
+      "category": "naturaleza_objetos",
+      "question": "¿Qué es esto?",
+      "image": "assets/clnt/images/objeto-llave.svg",
+      "answer": "llave",
+      "acceptedAnswers": ["llaves"]
+    },
+    {
+      "id": "objeto-paraguas",
+      "category": "naturaleza_objetos",
+      "question": "¿Qué es esto?",
+      "image": "assets/clnt/images/objeto-paraguas.svg",
+      "answer": "paraguas",
+      "acceptedAnswers": []
+    },
+    {
+      "id": "objeto-reloj",
+      "category": "naturaleza_objetos",
+      "question": "¿Qué es esto?",
+      "image": "assets/clnt/images/objeto-reloj.svg",
+      "answer": "reloj",
+      "acceptedAnswers": ["despertador"]
+    },
+    {
+      "id": "animal-gato",
+      "category": "animales",
+      "question": "¿Cómo se llama este animal?",
+      "image": "assets/clnt/images/animal-gato.svg",
+      "answer": "gato",
+      "acceptedAnswers": ["gatito", "minino"]
+    },
+    {
+      "id": "animal-pez",
+      "category": "animales",
+      "question": "¿Cómo se llama este animal?",
+      "image": "assets/clnt/images/animal-pez.svg",
+      "answer": "pez",
+      "acceptedAnswers": ["pescado", "pececito"]
+    },
+    {
+      "id": "animal-caracol",
+      "category": "animales",
+      "question": "¿Cómo se llama este animal?",
+      "image": "assets/clnt/images/animal-caracol.svg",
+      "answer": "caracol",
+      "acceptedAnswers": []
+    },
+    {
+      "id": "animal-mariposa",
+      "category": "animales",
+      "question": "¿Cómo se llama este animal?",
+      "image": "assets/clnt/images/animal-mariposa.svg",
+      "answer": "mariposa",
+      "acceptedAnswers": []
+    },
+    {
+      "id": "animal-tortuga",
+      "category": "animales",
+      "question": "¿Cómo se llama este animal?",
+      "image": "assets/clnt/images/animal-tortuga.svg",
+      "answer": "tortuga",
+      "acceptedAnswers": ["galápago"]
+    },
+    {
+      "id": "animal-serpiente",
+      "category": "animales",
+      "question": "¿Cómo se llama este animal?",
+      "image": "assets/clnt/images/animal-serpiente.svg",
+      "answer": "serpiente",
+      "acceptedAnswers": ["culebra", "víbora"]
+    },
+    {
+      "id": "animal-arana",
+      "category": "animales",
+      "question": "¿Cómo se llama este animal?",
+      "image": "assets/clnt/images/animal-arana.svg",
+      "answer": "araña",
+      "acceptedAnswers": []
+    },
+    {
+      "id": "animal-pato",
+      "category": "animales",
+      "question": "¿Cómo se llama este animal?",
+      "image": "assets/clnt/images/animal-pato.svg",
+      "answer": "pato",
+      "acceptedAnswers": ["patito"]
+    },
+    {
+      "id": "color-rojo",
+      "category": "colores",
+      "question": "¿De qué color es?",
+      "image": "assets/clnt/images/color-rojo.svg",
+      "answer": "rojo",
+      "acceptedAnswers": ["roja"]
+    },
+    {
+      "id": "color-azul",
+      "category": "colores",
+      "question": "¿De qué color es?",
+      "image": "assets/clnt/images/color-azul.svg",
+      "answer": "azul",
+      "acceptedAnswers": []
+    },
+    {
+      "id": "color-verde",
+      "category": "colores",
+      "question": "¿De qué color es?",
+      "image": "assets/clnt/images/color-verde.svg",
+      "answer": "verde",
+      "acceptedAnswers": []
+    },
+    {
+      "id": "color-amarillo",
+      "category": "colores",
+      "question": "¿De qué color es?",
+      "image": "assets/clnt/images/color-amarillo.svg",
+      "answer": "amarillo",
+      "acceptedAnswers": ["amarilla"]
+    },
+    {
+      "id": "color-naranja",
+      "category": "colores",
+      "question": "¿De qué color es?",
+      "image": "assets/clnt/images/color-naranja.svg",
+      "answer": "naranja",
+      "acceptedAnswers": ["anaranjado", "anaranjada"]
+    },
+    {
+      "id": "color-morado",
+      "category": "colores",
+      "question": "¿De qué color es?",
+      "image": "assets/clnt/images/color-morado.svg",
+      "answer": "morado",
+      "acceptedAnswers": ["morada", "violeta", "lila", "púrpura"]
+    },
+    {
+      "id": "color-rosa",
+      "category": "colores",
+      "question": "¿De qué color es?",
+      "image": "assets/clnt/images/color-rosa.svg",
+      "answer": "rosa",
+      "acceptedAnswers": ["rosado", "rosada"]
+    },
+    {
+      "id": "color-marron",
+      "category": "colores",
+      "question": "¿De qué color es?",
+      "image": "assets/clnt/images/color-marron.svg",
+      "answer": "marrón",
+      "acceptedAnswers": ["café", "castaño"]
+    },
+    {
+      "id": "accion-correr",
+      "category": "acciones",
+      "question": "¿Qué está haciendo esta persona?",
+      "image": "assets/clnt/images/accion-correr.svg",
+      "answer": "correr",
+      "acceptedAnswers": ["corriendo", "corre"]
+    },
+    {
+      "id": "accion-saltar",
+      "category": "acciones",
+      "question": "¿Qué está haciendo esta persona?",
+      "image": "assets/clnt/images/accion-saltar.svg",
+      "answer": "saltar",
+      "acceptedAnswers": ["saltando", "salta", "brincar", "brincando"]
+    },
+    {
+      "id": "accion-nadar",
+      "category": "acciones",
+      "question": "¿Qué está haciendo esta persona?",
+      "image": "assets/clnt/images/accion-nadar.svg",
+      "answer": "nadar",
+      "acceptedAnswers": ["nadando"]
+    },
+    {
+      "id": "accion-dormir",
+      "category": "acciones",
+      "question": "¿Qué está haciendo esta persona?",
+      "image": "assets/clnt/images/accion-dormir.svg",
+      "answer": "dormir",
+      "acceptedAnswers": ["durmiendo", "duerme"]
+    },
+    {
+      "id": "accion-comer",
+      "category": "acciones",
+      "question": "¿Qué está haciendo esta persona?",
+      "image": "assets/clnt/images/accion-comer.svg",
+      "answer": "comer",
+      "acceptedAnswers": ["comiendo", "come"]
+    },
+    {
+      "id": "accion-leer",
+      "category": "acciones",
+      "question": "¿Qué está haciendo esta persona?",
+      "image": "assets/clnt/images/accion-leer.svg",
+      "answer": "leer",
+      "acceptedAnswers": ["leyendo", "lee"]
+    },
+    {
+      "id": "accion-bailar",
+      "category": "acciones",
+      "question": "¿Qué está haciendo esta persona?",
+      "image": "assets/clnt/images/accion-bailar.svg",
+      "answer": "bailar",
+      "acceptedAnswers": ["bailando", "baila"]
+    },
+    {
+      "id": "accion-volar",
+      "category": "acciones",
+      "question": "¿Qué está haciendo este pájaro?",
+      "image": "assets/clnt/images/accion-volar.svg",
+      "answer": "volar",
+      "acceptedAnswers": ["volando", "vuela"]
+    }
+  ],
+  "trialItems": [
+    {
+      "id": "prueba-casa",
+      "category": "naturaleza_objetos",
+      "question": "¿Qué es esto?",
+      "image": "assets/clnt/images/prueba-casa.svg",
+      "answer": "casa",
+      "acceptedAnswers": ["casita", "vivienda"]
+    },
+    {
+      "id": "prueba-arbol",
+      "category": "naturaleza_objetos",
+      "question": "¿Qué es esto?",
+      "image": "assets/clnt/images/prueba-arbol.svg",
+      "answer": "árbol",
+      "acceptedAnswers": ["arbolito"]
+    }
+  ]
+}

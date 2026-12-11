@@ -1,0 +1,72 @@
+<em-app-header [backTo]="backTo()" [showLogout]="true" />
+<ion-content class="ion-padding">
+  <main class="em-page mfa">
+    <h1>{{ t.title }}</h1>
+
+    @switch (step()) {
+      @case ('confirm') {
+        <p class="em-readable">{{ t.changeIntro }}</p>
+        <form [formGroup]="form" (ngSubmit)="start()" novalidate>
+          <ion-list lines="full">
+            <ion-item>
+              <ion-input
+                formControlName="currentCode"
+                [label]="t.currentCode"
+                labelPlacement="stacked"
+                autocomplete="one-time-code"
+                autocapitalize="characters"
+                [spellcheck]="false"
+              />
+            </ion-item>
+          </ion-list>
+          <ion-button type="submit" expand="block" class="em-big-button">
+            {{ t.start }}
+          </ion-button>
+        </form>
+      }
+      @case ('scan') {
+        @if (firstTime) {
+          <p class="em-readable">{{ t.intro }}</p>
+        }
+        <p class="em-readable">{{ t.needApp }}</p>
+        @if (setup(); as data) {
+          <section class="scan" aria-labelledby="scan-title">
+            <h2 id="scan-title">{{ t.scanTitle }}</h2>
+            <p class="em-readable">{{ t.scanHelp }}</p>
+            <em-qr-code [value]="data.otpauthUri" [label]="t.qrLabel" />
+            <p class="em-readable">{{ t.manualHelp }}</p>
+            <p class="secret" data-testid="mfa-secret">{{ groupedSecret() }}</p>
+          </section>
+          <section aria-labelledby="confirm-title">
+            <h2 id="confirm-title">{{ t.confirmTitle }}</h2>
+            <form [formGroup]="form" (ngSubmit)="activate()" novalidate>
+              <ion-list lines="full">
+                <ion-item>
+                  <ion-input
+                    formControlName="code"
+                    [label]="t.code"
+                    labelPlacement="stacked"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    [maxlength]="7"
+                  />
+                </ion-item>
+              </ion-list>
+              <ion-button type="submit" expand="block" class="em-big-button">
+                {{ t.activate }}
+              </ion-button>
+            </form>
+          </section>
+        } @else if (firstTime) {
+          <ion-button fill="outline" (click)="start()">{{ t.start }}</ion-button>
+        }
+      }
+      @case ('codes') {
+        <em-recovery-codes [codes]="recoveryCodes()" />
+        <ion-button expand="block" class="em-big-button" (click)="finish()">
+          {{ t.saved }}
+        </ion-button>
+      }
+    }
+  </main>
+</ion-content>

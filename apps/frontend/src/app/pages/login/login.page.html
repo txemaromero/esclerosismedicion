@@ -1,0 +1,73 @@
+<em-app-header backTo="/" />
+<ion-content class="ion-padding">
+  <main class="em-page login">
+    @if (mfaToken()) {
+      <h1>{{ t.login.mfaTitle }}</h1>
+      <p class="em-readable help">{{ t.login.mfaHelp }}</p>
+      <p class="em-readable help">{{ t.login.mfaRecoveryHelp }}</p>
+
+      <form [formGroup]="form" (ngSubmit)="submitCode()" novalidate>
+        <ion-list lines="full">
+          <ion-item>
+            <ion-input
+              formControlName="code"
+              [label]="t.login.mfaCode"
+              labelPlacement="stacked"
+              autocomplete="one-time-code"
+              autocapitalize="characters"
+              [spellcheck]="false"
+              [clearInput]="true"
+            />
+          </ion-item>
+        </ion-list>
+
+        <ion-button type="submit" expand="block" class="em-big-button">
+          {{ t.login.mfaSubmit }}
+        </ion-button>
+        <ion-button type="button" expand="block" fill="clear" (click)="restart()">
+          {{ t.login.mfaRestart }}
+        </ion-button>
+      </form>
+    } @else {
+      <h1>{{ t.login.title[userType()] }}</h1>
+      <p class="em-readable help">
+        {{ userType() === 'patient' ? t.login.patientHelp : t.login.professionalHelp }}
+      </p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <ion-list lines="full">
+          <ion-item>
+            <ion-input
+              formControlName="username"
+              [label]="t.login.username"
+              labelPlacement="stacked"
+              autocomplete="username"
+              autocapitalize="off"
+              [spellcheck]="false"
+              inputmode="text"
+              [clearInput]="true"
+            />
+          </ion-item>
+          <ion-item>
+            <ion-input
+              formControlName="password"
+              type="password"
+              [label]="t.login.password"
+              labelPlacement="stacked"
+              autocomplete="current-password"
+            >
+              <ion-input-password-toggle slot="end" />
+            </ion-input>
+          </ion-item>
+        </ion-list>
+
+        <ion-button type="submit" expand="block" class="em-big-button">
+          {{ t.login.submit }}
+        </ion-button>
+      </form>
+      <ion-button expand="block" fill="clear" [routerLink]="['/login', userType(), 'recover']">
+        {{ t.login.forgot }}
+      </ion-button>
+    }
+  </main>
+</ion-content>

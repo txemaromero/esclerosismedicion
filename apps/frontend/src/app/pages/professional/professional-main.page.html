@@ -1,0 +1,126 @@
+<em-app-header [showLogout]="true" />
+<ion-content class="ion-padding">
+  <ion-refresher slot="fixed" (ionRefresh)="onPull($event)">
+    <ion-refresher-content />
+  </ion-refresher>
+
+  <main class="em-page">
+    <h1>{{ greeting() }}</h1>
+
+    <div class="toolbar">
+      <h2>{{ t.patientsTitle }}</h2>
+      <ion-button color="primary" routerLink="patients/new">
+        <ion-icon slot="start" name="person-add-outline" aria-hidden="true" />
+        {{ t.newPatient }}
+      </ion-button>
+    </div>
+
+    <div class="filters">
+      <ion-searchbar
+        [placeholder]="t.search"
+        [attr.aria-label]="t.search"
+        [debounce]="0"
+        inputmode="search"
+        (ionInput)="search($event.detail.value)"
+      />
+      <ion-select
+        [label]="t.sortLabel"
+        labelPlacement="stacked"
+        interface="popover"
+        [value]="sort()"
+        (ionChange)="changeSort($event.detail.value)"
+      >
+        <ion-select-option value="name">{{ t.sortName }}</ion-select-option>
+        <ion-select-option value="activity">{{ t.sortActivity }}</ion-select-option>
+      </ion-select>
+      <ion-select
+        class="status"
+        [label]="t.statusLabel"
+        labelPlacement="stacked"
+        interface="popover"
+        [value]="status()"
+        (ionChange)="changeStatus($event.detail.value)"
+      >
+        <ion-select-option value="active">{{ t.statusActive }}</ion-select-option>
+        <ion-select-option value="inactive">{{ t.statusInactive }}</ion-select-option>
+      </ion-select>
+      <ion-button fill="outline" (click)="refresh()" [attr.aria-label]="t.refresh">
+        <ion-icon slot="icon-only" name="refresh-outline" aria-hidden="true" />
+      </ion-button>
+    </div>
+
+    @if (patients(); as all) {
+      <p class="count" aria-live="polite">{{ t.patientCount(visible().length) }}</p>
+      @if (all.length === 0) {
+        <ion-card class="em-card-info">
+          <ion-card-content class="em-readable">{{
+            status() === 'active' ? t.empty : t.emptyInactive
+          }}</ion-card-content>
+        </ion-card>
+      } @else if (visible().length === 0) {
+        <ion-card class="em-card-info">
+          <ion-card-content class="em-readable">{{ t.noMatches }}</ion-card-content>
+        </ion-card>
+      } @else {
+        <ion-list lines="full" class="patients">
+          @for (patient of visible(); track patient.record_id) {
+            <ion-item button [detail]="true" [routerLink]="['patients', patient.record_id]">
+              <ion-label>
+                <h3>{{ patient.nombre }} {{ patient.apellidos }}</h3>
+                <p>
+                  {{ t.idLabel(patient.record_id) }} ·
+                  {{
+                    patient.last_activity
+                      ? t.lastActivity((patient.last_activity | date: dateTime) ?? '')
+                      : t.noActivity
+                  }}
+                </p>
+                @if (patient.fecha_baja) {
+                  <p class="discharged">
+                    <ion-badge color="medium">
+                      {{ t.discharged((patient.fecha_baja | date: date) ?? '') }}
+                    </ion-badge>
+                  </p>
+                }
+                @if (patient.bvmt_pendiente) {
+                  <p class="pending">
+                    <ion-badge color="warning">
+                      <ion-icon name="alert-circle" aria-hidden="true" />
+                      {{ t.pendingBvmt }}
+                    </ion-badge>
+                  </p>
+                }
+              </ion-label>
+            </ion-item>
+          }
+        </ion-list>
+      }
+    } @else if (loadFailed()) {
+      <ion-card class="em-card-info">
+        <ion-card-content>
+          <p class="em-readable">{{ t.loadError }}</p>
+          <ion-button fill="outline" (click)="load()">{{ t.refresh }}</ion-button>
+        </ion-card-content>
+      </ion-card>
+    } @else {
+      <div class="loading"><ion-spinner name="crescent" /></div>
+    }
+  </main>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button [attr.aria-label]="t.actions">
+      <ion-icon name="ellipsis-vertical" aria-hidden="true" />
+    </ion-fab-button>
+    <ion-fab-list side="top">
+      <ion-fab-button color="secondary" routerLink="patients/new" [attr.aria-label]="t.newPatient">
+        <ion-icon name="add" aria-hidden="true" />
+      </ion-fab-button>
+      <ion-fab-button color="secondary" routerLink="profile" [attr.aria-label]="t.profile">
+        <ion-icon name="person-circle-outline" aria-hidden="true" />
+      </ion-fab-button>
+      <ion-fab-button color="secondary" (click)="refresh()" [attr.aria-label]="t.refresh">
+        <ion-icon name="refresh-outline" aria-hidden="true" />
+      </ion-fab-button>
+    </ion-fab-list>
+  </ion-fab>
+</ion-content>

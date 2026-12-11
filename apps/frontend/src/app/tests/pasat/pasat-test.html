@@ -1,0 +1,29 @@
+<div class="pasat">
+  @if (currentItem() < 0) {
+    <p class="listen em-readable" role="status">{{ t.listen }}</p>
+  } @else {
+    <p class="instruction em-readable">{{ t.instruction }}</p>
+  }
+
+  <div
+    class="matrix"
+    [class.blink]="blinking()"
+    [class.locked]="locked()"
+    [class.hidden]="currentItem() < 0"
+  >
+    @for (value of buttons; track value) {
+      <button
+        type="button"
+        class="sum"
+        [class.pressed]="pressed() === value"
+        [disabled]="locked()"
+        [attr.aria-pressed]="pressed() === value"
+        (click)="press(value)"
+      >
+        {{ value }}
+      </button>
+    }
+  </div>
+  <p class="em-visually-hidden" aria-live="polite">{{ pressed() !== null ? t.answered : '' }}</p>
+</div>
+<em-time-bar [remainingSeconds]="remaining()" />

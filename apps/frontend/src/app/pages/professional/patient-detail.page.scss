@@ -1,0 +1,89 @@
+.detail {
+  max-width: 860px;
+  padding-bottom: 2rem;
+}
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+
+  h1 {
+    font-size: 1.6rem;
+    color: var(--em-brand);
+    margin: 0.5rem 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin-top: 1.75rem;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--ion-text-color);
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .notes {
+    white-space: pre-line;
+  }
+}
+
+@media (max-width: 480px) {
+  .info {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tests,
+.periodicity {
+  border-radius: var(--em-radius);
+
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+}
+
+ion-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.4rem 0.6rem;
+  white-space: normal;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.pending {
+  margin-top: 0.35rem;
+}
+
+.period-status {
+  font-size: 0.95rem;
+  color: var(--ion-color-medium-shade);
+}

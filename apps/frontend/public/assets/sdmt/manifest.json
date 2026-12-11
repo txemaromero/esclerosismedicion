@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "description": "PROVISIONAL ORIGINAL symbols. Replace the files (or this manifest) with the material licensed by the hospital. Ids must stay stable once real tests exist.",
+  "real": [
+    {
+      "id": "sdmt-01",
+      "file": "assets/sdmt/real/sdmt-01.svg"
+    },
+    {
+      "id": "sdmt-02",
+      "file": "assets/sdmt/real/sdmt-02.svg"
+    },
+    {
+      "id": "sdmt-03",
+      "file": "assets/sdmt/real/sdmt-03.svg"
+    },
+    {
+      "id": "sdmt-04",
+      "file": "assets/sdmt/real/sdmt-04.svg"
+    },
+    {
+      "id": "sdmt-05",
+      "file": "assets/sdmt/real/sdmt-05.svg"
+    },
+    {
+      "id": "sdmt-06",
+      "file": "assets/sdmt/real/sdmt-06.svg"
+    },
+    {
+      "id": "sdmt-07",
+      "file": "assets/sdmt/real/sdmt-07.svg"
+    },
+    {
+      "id": "sdmt-08",
+      "file": "assets/sdmt/real/sdmt-08.svg"
+    },
+    {
+      "id": "sdmt-09",
+      "file": "assets/sdmt/real/sdmt-09.svg"
+    }
+  ],
+  "trial": [
+    {
+      "id": "sdmt-t01",
+      "file": "assets/sdmt/trial/sdmt-t01.svg"
+    },
+    {
+      "id": "sdmt-t02",
+      "file": "assets/sdmt/trial/sdmt-t02.svg"
+    },
+    {
+      "id": "sdmt-t03",
+      "file": "assets/sdmt/trial/sdmt-t03.svg"
+    },
+    {
+      "id": "sdmt-t04",
+      "file": "assets/sdmt/trial/sdmt-t04.svg"
+    },
+    {
+      "id": "sdmt-t05",
+      "file": "assets/sdmt/trial/sdmt-t05.svg"
+    },
+    {
+      "id": "sdmt-t06",
+      "file": "assets/sdmt/trial/sdmt-t06.svg"
+    },
+    {
+      "id": "sdmt-t07",
+      "file": "assets/sdmt/trial/sdmt-t07.svg"
+    },
+    {
+      "id": "sdmt-t08",
+      "file": "assets/sdmt/trial/sdmt-t08.svg"
+    },
+    {
+      "id": "sdmt-t09",
+      "file": "assets/sdmt/trial/sdmt-t09.svg"
+    }
+  ]
+}

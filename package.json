@@ -1,0 +1,64 @@
+{
+  "name": "esclerosismedicion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Remote neuropsychological testing (adapted MACFIMS battery) for multiple sclerosis patients and their clinicians.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p e2e/tsconfig.json",
+    "test": "npm run test --workspaces --if-present",
+    "test:coverage": "npm run test:coverage --workspaces --if-present",
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write . --ignore-path .gitignore --ignore-path .prettierignore --ignore-path .prettierignore.local",
+    "format:check": "prettier --check . --ignore-path .gitignore --ignore-path .prettierignore --ignore-path .prettierignore.local",
+    "check": "npm run build && npm run lint && npm run typecheck && npm run test",
+    "e2e:build": "npm run build -w @esclerosismedicion/shared && npm run build:e2e -w @esclerosismedicion/frontend",
+    "e2e:server": "npm run e2e:server -w @esclerosismedicion/backend",
+    "e2e": "npm run e2e:build && playwright test -c e2e/playwright.config.ts",
+    "db:up": "docker compose -f docker-compose.dev.yml up -d",
+    "db:down": "docker compose -f docker-compose.dev.yml down",
+    "dev": "node scripts/dev.mjs",
+    "dev:db": "npm run dev:db -w @esclerosismedicion/backend",
+    "dev:backend": "npm run dev -w @esclerosismedicion/backend",
+    "dev:frontend": "npm start -w @esclerosismedicion/frontend",
+    "seed:dev": "npm run seed:dev -w @esclerosismedicion/backend --",
+    "dev:totp": "npm run dev:totp -w @esclerosismedicion/backend",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^24.19.4",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  },
+  "lint-staged": {
+    "*.{ts,js,mjs,cjs}": [
+      "eslint --max-warnings=0 --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml,html,scss,css}": [
+      "prettier --write"
+    ]
+  }
+}

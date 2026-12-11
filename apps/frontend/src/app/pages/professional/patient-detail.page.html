@@ -1,0 +1,157 @@
+<em-app-header backTo="/pro" [showLogout]="true" />
+<ion-content class="ion-padding">
+  <main class="em-page detail">
+    @if (patient(); as p) {
+      <div class="title-row">
+        <h1>{{ p.nombre }} {{ p.apellidos }}</h1>
+        <div class="actions">
+          @if (p.fecha_baja) {
+            <ion-button fill="outline" (click)="reactivate()">
+              <ion-icon slot="start" name="person-add-outline" aria-hidden="true" />
+              {{ t.reactivate }}
+            </ion-button>
+          } @else {
+            <ion-button fill="outline" color="medium" (click)="deactivate()">
+              <ion-icon slot="start" name="person-remove-outline" aria-hidden="true" />
+              {{ t.discharge }}
+            </ion-button>
+          }
+          <ion-button fill="outline" (click)="exportData()">
+            <ion-icon slot="start" name="download-outline" aria-hidden="true" />
+            {{ t.exportData }}
+          </ion-button>
+          <ion-button routerLink="edit">
+            <ion-icon slot="start" name="create-outline" aria-hidden="true" />
+            {{ t.edit }}
+          </ion-button>
+        </div>
+      </div>
+
+      <ion-card class="em-card-info">
+        <ion-card-header>
+          <ion-card-title>{{ t.generalData }}</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          @if (p.fecha_baja) {
+            <p class="em-banner-warning" role="status">
+              {{ t.dischargedBanner((p.fecha_baja | date: dates.date) ?? '') }}
+            </p>
+          } @else if (p.must_change_password) {
+            <p class="em-banner-warning">{{ t.temporaryPassword }}</p>
+          }
+          <dl class="info">
+            <dt>{{ t.fields.recordId }}</dt>
+            <dd>{{ p.record_id }}</dd>
+            <dt>{{ t.fields.username }}</dt>
+            <dd>{{ p.username }}</dd>
+            <dt>{{ t.fields.sexo }}</dt>
+            <dd>{{ p.sexo }}</dd>
+            <dt>{{ t.fields.nacimiento }}</dt>
+            <dd>
+              {{ p.nacimiento | date: dates.date : 'UTC' }}
+              @if (age() !== null) {
+                ({{ t.years(age() ?? 0) }})
+              }
+            </dd>
+            <dt>{{ t.fields.edss }}</dt>
+            <dd>{{ formatEdss(p.EDSS) }}</dd>
+            <dt>{{ t.fields.email }}</dt>
+            <dd>{{ p.email ?? notProvided }}</dd>
+            <dt>{{ t.fields.telefono }}</dt>
+            <dd>{{ p.telefono ?? notProvided }}</dd>
+            <dt>{{ t.fields.fechaApp }}</dt>
+            <dd>{{ p.fecha_app | date: dates.date }}</dd>
+            <dt>{{ t.fields.lastActivity }}</dt>
+            <dd>
+              {{ p.last_activity ? (p.last_activity | date: dates.dateTime) : notProvided }}
+            </dd>
+            <dt>{{ t.fields.otrosSintomas }}</dt>
+            <dd class="notes">{{ p.otros_sintomas ?? notProvided }}</dd>
+          </dl>
+        </ion-card-content>
+      </ion-card>
+
+      <section aria-labelledby="results-title">
+        <h2 id="results-title">{{ t.results }}</h2>
+        @if (tests().length === 0) {
+          <p class="em-readable">{{ t.noTests }}</p>
+        } @else {
+          <p>{{ t.resultsHelp }}</p>
+          <ion-list lines="full" class="tests">
+            @for (test of tests(); track test.type) {
+              <ion-item button [detail]="true" [routerLink]="['results', test.type]">
+                <ion-label>
+                  <h3>{{ testNames[test.type] }}</h3>
+                  <p>{{ testFullNames[test.type] }} · {{ t.testCount(test.count) }}</p>
+                  @if (test.pending > 0) {
+                    <p class="pending">
+                      <ion-badge color="warning">
+                        <ion-icon name="alert-circle" aria-hidden="true" />
+                        {{ t.pendingCorrection(test.pending) }}
+                      </ion-badge>
+                    </p>
+                  }
+                </ion-label>
+              </ion-item>
+            }
+          </ion-list>
+        }
+      </section>
+
+      <section aria-labelledby="periodicity-title">
+        <h2 id="periodicity-title">{{ t.periodicity.title }}</h2>
+        <p>{{ t.periodicity.help }}</p>
+        <ion-list lines="full" class="periodicity">
+          @for (row of periodicityRows(); track row.type) {
+            <ion-item>
+              <ion-select
+                [label]="testNames[row.type]"
+                labelPlacement="stacked"
+                interface="popover"
+                [value]="row.value"
+                (ionChange)="changePeriod(row.type, $event.detail.value)"
+              >
+                @for (option of row.options; track option.value) {
+                  <ion-select-option [value]="option.value">{{ option.label }}</ion-select-option>
+                }
+              </ion-select>
+              <ion-note slot="end" class="period-status">
+                {{
+                  row.available
+                    ? t.periodicity.availableNow
+                    : t.periodicity.availableFrom((row.nextAvailableAt | date: dates.date) ?? '')
+                }}
+              </ion-note>
+            </ion-item>
+          }
+        </ion-list>
+
+        @if (summary()?.recordatorios_hospital) {
+          <ion-list lines="full" class="periodicity">
+            <ion-item>
+              <ion-toggle
+                justify="space-between"
+                [checked]="p.recordatorios && p.email !== null"
+                [disabled]="p.email === null"
+                (ionChange)="changeReminders($event.detail.checked)"
+              >
+                {{ t.periodicity.reminders }}
+              </ion-toggle>
+            </ion-item>
+          </ion-list>
+          @if (p.email === null) {
+            <p class="period-status">{{ t.periodicity.remindersNoEmail }}</p>
+          } @else if (p.recordatorio_enviado) {
+            <p class="period-status">
+              {{
+                t.periodicity.lastReminder((p.recordatorio_enviado | date: dates.dateTime) ?? '')
+              }}
+            </p>
+          }
+        }
+      </section>
+    } @else {
+      <div class="loading"><ion-spinner name="crescent" /></div>
+    }
+  </main>
+</ion-content>

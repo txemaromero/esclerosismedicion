@@ -1,0 +1,71 @@
+.bvmt {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.seconds {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--em-brand);
+  min-width: 3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+// Three rows of 5:4 cells that fit on one screen together with the tools and the send button
+// (no scrolling while drawing); never narrower than 280px on very short screens.
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  width: max(280px, min(100%, calc((100dvh - 330px) * 0.83)));
+  margin: 0.75rem auto;
+}
+
+.cell {
+  aspect-ratio: 5 / 4;
+  background: #fff;
+  border: 2px solid #b0bec5;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  img {
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+  }
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  // No scrolling or zooming while drawing with a finger.
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.erasing canvas {
+  cursor: cell;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+
+  ion-button {
+    min-height: 48px;
+  }
+}

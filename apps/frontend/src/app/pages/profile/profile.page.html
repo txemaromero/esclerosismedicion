@@ -1,0 +1,217 @@
+<em-app-header [backTo]="mustChangePassword() ? null : home()" [showLogout]="true" />
+<ion-content class="ion-padding">
+  <main class="em-page profile">
+    <h1>{{ t.profile.title }}</h1>
+
+    @if (mustChangePassword()) {
+      <p class="em-banner-warning em-readable" role="alert">{{ t.profile.mustChangeBanner }}</p>
+    }
+
+    <ion-card class="em-card-info">
+      <ion-card-header>
+        <ion-card-title>{{ t.profile.myInfo }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        @if (me(); as data) {
+          <dl class="info em-readable">
+            <dt>{{ t.profile.fields.nombre }}</dt>
+            <dd>{{ data.profile.nombre }} {{ data.profile.apellidos }}</dd>
+            <dt>{{ t.profile.fields.recordId }}</dt>
+            <dd>{{ data.profile.record_id }}</dd>
+            <dt>{{ t.profile.fields.username }}</dt>
+            <dd>{{ data.profile.username }}</dd>
+            @if (data.role === 'patient') {
+              <dt>{{ t.profile.fields.sexo }}</dt>
+              <dd>{{ data.profile.sexo }}</dd>
+              <dt>{{ t.profile.fields.nacimiento }}</dt>
+              <dd>{{ data.profile.nacimiento | date: dates.date : 'UTC' }}</dd>
+            }
+            <dt>{{ t.profile.fields.email }}</dt>
+            <dd>{{ data.profile.email ?? t.common.notProvided }}</dd>
+            <dt>{{ t.profile.fields.telefono }}</dt>
+            <dd>{{ data.profile.telefono ?? t.common.notProvided }}</dd>
+            @if (data.role === 'patient') {
+              <dt>{{ t.profile.fields.medResponsable }}</dt>
+              <dd>{{ data.profile.med_responsable }}</dd>
+              <dt>{{ t.profile.fields.lastActivity }}</dt>
+              <dd>
+                {{
+                  data.profile.last_activity
+                    ? (data.profile.last_activity | date: dates.dateTime)
+                    : t.common.notProvided
+                }}
+              </dd>
+              <dt>{{ t.profile.fields.fechaApp }}</dt>
+              <dd>{{ data.profile.fecha_app | date: dates.date }}</dd>
+            } @else {
+              <dt>{{ t.profile.fields.numPatients }}</dt>
+              <dd>{{ data.profile.num_patients }}</dd>
+            }
+          </dl>
+        } @else if (loadFailed()) {
+          <p>{{ t.apiErrors.SERVICE_UNAVAILABLE }}</p>
+          <ion-button fill="outline" (click)="load()">{{ t.common.retry }}</ion-button>
+        } @else {
+          <ion-spinner name="crescent" [attr.aria-label]="t.common.loading" />
+        }
+      </ion-card-content>
+    </ion-card>
+
+    @if (me(); as data) {
+      @if (data.role === 'professional') {
+        <section class="mfa" aria-labelledby="mfa-title">
+          <h2 id="mfa-title">{{ t.mfa.title }}</h2>
+          @if (data.profile.mfa.enabled) {
+            <dl class="info em-readable">
+              <dt>{{ t.mfa.profileEnabledSince }}</dt>
+              <dd>{{ data.profile.mfa.enabled_at | date: dates.dateTime }}</dd>
+              <dt>{{ t.mfa.codesLeft }}</dt>
+              <dd>{{ data.profile.mfa.recovery_codes_left }}</dd>
+            </dl>
+            @if (data.profile.mfa.recovery_codes_left <= fewRecoveryCodes) {
+              <p class="em-banner-warning em-readable">{{ t.mfa.fewCodesLeft }}</p>
+            }
+            <div class="mfa-actions">
+              <ion-button fill="outline" (click)="newRecoveryCodes()">
+                {{ t.mfa.newCodes }}
+              </ion-button>
+              <ion-button fill="outline" [routerLink]="mfaSetupPath">
+                {{ t.mfa.changePhone }}
+              </ion-button>
+            </div>
+          } @else {
+            <p class="em-readable">{{ t.mfa.profileNotEnabled }}</p>
+            @if (!mustChangePassword()) {
+              <ion-button [routerLink]="mfaSetupPath">{{ t.mfa.setUp }}</ion-button>
+            }
+          }
+        </section>
+      } @else if (data.recordatorios_hospital && !mustChangePassword()) {
+        <section class="reminders" aria-labelledby="reminders-title">
+          <h2 id="reminders-title">{{ t.profile.reminders.title }}</h2>
+          <ion-list lines="none">
+            <ion-item>
+              <ion-toggle
+                justify="space-between"
+                [checked]="data.profile.recordatorios && data.profile.email !== null"
+                [disabled]="data.profile.email === null"
+                (ionChange)="changeReminders($event.detail.checked)"
+              >
+                {{ t.profile.reminders.label }}
+              </ion-toggle>
+            </ion-item>
+          </ion-list>
+          <p class="em-readable help">
+            {{
+              data.profile.email === null ? t.profile.reminders.noEmail : t.profile.reminders.help
+            }}
+          </p>
+        </section>
+      }
+    }
+
+    <section class="credentials" aria-labelledby="credentials-title">
+      <h2 id="credentials-title">{{ t.profile.changeCredentials }}</h2>
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <ion-list lines="full">
+          <ion-item>
+            <ion-select
+              [label]="t.profile.chooseAction"
+              labelPlacement="stacked"
+              interface="popover"
+              [value]="action()"
+              [disabled]="mustChangePassword()"
+              (ionChange)="selectAction($event.detail.value)"
+            >
+              <ion-select-option value="password">{{
+                t.profile.actions.password
+              }}</ion-select-option>
+              <ion-select-option value="username">{{
+                t.profile.actions.username
+              }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              formControlName="currentUsername"
+              [label]="t.profile.currentUsername"
+              labelPlacement="stacked"
+              autocomplete="username"
+              autocapitalize="off"
+              [spellcheck]="false"
+            />
+          </ion-item>
+          @for (message of fieldErrors('currentUsername'); track message) {
+            <p class="em-field-error">{{ message }}</p>
+          }
+          <ion-item>
+            <ion-input
+              formControlName="currentPassword"
+              type="password"
+              [label]="t.profile.currentPassword"
+              labelPlacement="stacked"
+              autocomplete="current-password"
+            >
+              <ion-input-password-toggle slot="end" />
+            </ion-input>
+          </ion-item>
+          @for (message of fieldErrors('currentPassword'); track message) {
+            <p class="em-field-error">{{ message }}</p>
+          }
+
+          @if (action() === 'username') {
+            <ion-item>
+              <ion-input
+                formControlName="newUsername"
+                [label]="t.profile.newUsername"
+                labelPlacement="stacked"
+                autocomplete="off"
+                autocapitalize="off"
+                [spellcheck]="false"
+                [helperText]="t.profile.usernameRules"
+              />
+            </ion-item>
+            @for (message of fieldErrors('newUsername'); track message) {
+              <p class="em-field-error">{{ message }}</p>
+            }
+          } @else {
+            <ion-item>
+              <ion-input
+                formControlName="newPassword"
+                type="password"
+                [label]="t.profile.newPassword"
+                labelPlacement="stacked"
+                autocomplete="new-password"
+                [helperText]="t.profile.passwordRules"
+              >
+                <ion-input-password-toggle slot="end" />
+              </ion-input>
+            </ion-item>
+            @for (message of fieldErrors('newPassword'); track message) {
+              <p class="em-field-error">{{ message }}</p>
+            }
+            <ion-item>
+              <ion-input
+                formControlName="newPasswordRepeat"
+                type="password"
+                [label]="t.profile.newPasswordRepeat"
+                labelPlacement="stacked"
+                autocomplete="new-password"
+              >
+                <ion-input-password-toggle slot="end" />
+              </ion-input>
+            </ion-item>
+            @for (message of fieldErrors('newPasswordRepeat'); track message) {
+              <p class="em-field-error">{{ message }}</p>
+            }
+          }
+        </ion-list>
+
+        <ion-button type="submit" expand="block" class="em-big-button">
+          {{ t.profile.submit }}
+        </ion-button>
+      </form>
+    </section>
+  </main>
+</ion-content>

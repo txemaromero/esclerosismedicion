@@ -1,0 +1,137 @@
+<em-app-header [backTo]="infoUrl()" />
+<ion-content class="ion-padding">
+  <main class="em-page runner">
+    @if (testType(); as type) {
+      <header class="runner-title">
+        <h1>{{ t.tests.names[type] }}</h1>
+        @if (testMode() === 'trial') {
+          <span class="trial-badge">{{ t.runner.trialBadge }}</span>
+        }
+      </header>
+
+      @switch (state()) {
+        @case ('checking') {
+          <div class="centered" role="status">
+            <ion-spinner name="crescent" />
+            <p class="em-readable">{{ t.runner.preparing }}</p>
+          </div>
+        }
+        @case ('countdown') {
+          <em-countdown (done)="startTest()" />
+        }
+        @case ('running') {
+          @if (testMode(); as mode) {
+            @switch (type) {
+              @case ('jlo') {
+                <em-jlo-test [mode]="mode" [rng]="testRng()" (completed)="onCompleted($event)" />
+              }
+              @case ('sdmt') {
+                <em-sdmt-test
+                  [mode]="mode"
+                  [rng]="testRng()"
+                  [symbols]="symbols()"
+                  (completed)="onCompleted($event)"
+                />
+              }
+              @case ('pasat') {
+                <em-pasat-test [mode]="mode" [rng]="testRng()" (completed)="onCompleted($event)" />
+              }
+              @case ('bvmt') {
+                <em-bvmt-test
+                  [mode]="mode"
+                  [rng]="testRng()"
+                  [figures]="figures()"
+                  (completed)="onCompleted($event)"
+                />
+              }
+              @case ('cowat') {
+                <em-cowat-test [mode]="mode" [rng]="testRng()" (completed)="onCompleted($event)" />
+              }
+              @case ('clnt') {
+                <em-clnt-test [mode]="mode" [rng]="testRng()" (completed)="onCompleted($event)" />
+              }
+            }
+          }
+        }
+        @case ('saving') {
+          <div class="centered" role="status">
+            <ion-spinner name="crescent" />
+            <p class="em-readable">{{ t.runner.saving }}</p>
+          </div>
+        }
+        @case ('failed') {
+          <div class="centered">
+            <p class="em-banner-warning" role="alert">{{ t.runner.saveFailed }}</p>
+            <ion-button expand="block" class="em-big-button" (click)="save()">
+              {{ t.runner.retry }}
+            </ion-button>
+          </div>
+        }
+        @case ('done') {
+          @if (result(); as r) {
+            <ion-card class="em-card-result result">
+              <ion-card-header>
+                <ion-card-title>{{ t.runner.resultTitle }}</ion-card-title>
+              </ion-card-header>
+              <ion-card-content>
+                @if (r.pending) {
+                  @if (testMode() === 'real') {
+                    <p class="em-readable">{{ t.runner.bvmtPending }}</p>
+                  } @else {
+                    <p class="em-readable">{{ t.runner.bvmtCompare }}</p>
+                  }
+                } @else {
+                  <p class="score-label">{{ t.runner.scoreLabels[type] }}</p>
+                  <p class="score">{{ t.runner.score(r.score ?? 0, r.maxScore) }}</p>
+                }
+                <p class="note">
+                  {{ testMode() === 'trial' ? t.runner.trialNote : t.runner.savedNote }}
+                </p>
+              </ion-card-content>
+            </ion-card>
+          }
+          @if (images(); as img) {
+            <div class="bvmt-images">
+              <figure>
+                <img [src]="img.grid" [alt]="t.runner.bvmtTarget" />
+                <figcaption>{{ t.runner.bvmtTarget }}</figcaption>
+              </figure>
+              <figure>
+                <img [src]="img.drawing" [alt]="t.runner.bvmtDrawing" />
+                <figcaption>{{ t.runner.bvmtDrawing }}</figcaption>
+              </figure>
+            </div>
+          }
+          <ion-button expand="block" class="em-big-button" (click)="back()">
+            {{ t.runner.back }}
+          </ion-button>
+        }
+        @case ('unavailable') {
+          <div class="centered">
+            <h2>{{ t.runner.unavailableTitle }}</h2>
+            <p class="em-banner-warning" role="alert">{{ unavailableMessage() }}</p>
+            <ion-button expand="block" class="em-big-button" (click)="back()">
+              {{ t.runner.back }}
+            </ion-button>
+          </div>
+        }
+        @case ('lost') {
+          <div class="centered">
+            <p class="em-banner-warning" role="alert">{{ lostMessage() }}</p>
+            <ion-button expand="block" class="em-big-button" (click)="back()">
+              {{ t.runner.back }}
+            </ion-button>
+          </div>
+        }
+        @case ('interrupted') {
+          <div class="centered">
+            <p class="em-banner-warning">{{ t.runner.interrupted }}</p>
+            <ion-button expand="block" class="em-big-button" (click)="back()">
+              {{ t.runner.back }}
+            </ion-button>
+          </div>
+        }
+      }
+    }
+  </main>
+</ion-content>

@@ -1,0 +1,147 @@
+<em-app-header backTo="/pro" [showLogout]="true" />
+<ion-content class="ion-padding">
+  <main class="em-page patient-form">
+    <h1>{{ page.title }}</h1>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <h2>{{ t.sections.personal }}</h2>
+      <ion-list lines="full">
+        <ion-item>
+          <ion-input
+            formControlName="nombre"
+            [label]="t.nombre + ' ' + t.required"
+            labelPlacement="stacked"
+            autocomplete="off"
+            [required]="true"
+          />
+        </ion-item>
+        @for (message of errors('nombre'); track message) {
+          <p class="em-field-error">{{ message }}</p>
+        }
+        <ion-item>
+          <ion-input
+            formControlName="apellidos"
+            [label]="t.apellidos + ' ' + t.required"
+            labelPlacement="stacked"
+            autocomplete="off"
+            [required]="true"
+          />
+        </ion-item>
+        @for (message of errors('apellidos'); track message) {
+          <p class="em-field-error">{{ message }}</p>
+        }
+        <ion-item>
+          <ion-select
+            formControlName="sexo"
+            [label]="t.sexo + ' ' + t.required"
+            labelPlacement="stacked"
+            interface="popover"
+            [placeholder]="t.sexoPlaceholder"
+          >
+            @for (sexo of sexos; track sexo) {
+              <ion-select-option [value]="sexo">{{ sexo }}</ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+        @for (message of errors('sexo'); track message) {
+          <p class="em-field-error">{{ message }}</p>
+        }
+        <em-date-field formControlName="nacimiento" [label]="t.nacimiento + ' ' + t.required" />
+        @for (message of errors('nacimiento'); track message) {
+          <p class="em-field-error">{{ message }}</p>
+        }
+      </ion-list>
+
+      <h2>{{ t.sections.clinical }}</h2>
+      <ion-list lines="full">
+        <ion-item>
+          <ion-select
+            formControlName="EDSS"
+            [label]="t.edss + ' ' + t.required"
+            labelPlacement="stacked"
+            interface="popover"
+            [placeholder]="t.sexoPlaceholder"
+            [attr.aria-description]="t.edssHelp"
+          >
+            @for (value of edssOptions; track value) {
+              <ion-select-option [value]="value">{{ formatEdss(value) }}</ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+        @for (message of errors('EDSS'); track message) {
+          <p class="em-field-error">{{ message }}</p>
+        }
+        <ion-item>
+          <ion-textarea
+            formControlName="otros_sintomas"
+            [label]="t.otrosSintomas"
+            labelPlacement="stacked"
+            [autoGrow]="true"
+            [rows]="3"
+            [maxlength]="2000"
+          />
+        </ion-item>
+      </ion-list>
+
+      <h2>{{ t.sections.contact }}</h2>
+      <ion-list lines="full">
+        <ion-item>
+          <ion-input
+            formControlName="email"
+            type="email"
+            [label]="t.email"
+            labelPlacement="stacked"
+            autocomplete="off"
+            inputmode="email"
+          />
+        </ion-item>
+        @for (message of errors('email'); track message) {
+          <p class="em-field-error">{{ message }}</p>
+        }
+        <ion-item>
+          <ion-input
+            formControlName="telefono"
+            type="tel"
+            [label]="t.telefono"
+            labelPlacement="stacked"
+            autocomplete="off"
+            inputmode="tel"
+          />
+        </ion-item>
+        @for (message of errors('telefono'); track message) {
+          <p class="em-field-error">{{ message }}</p>
+        }
+      </ion-list>
+
+      <h2>{{ t.sections.access }}</h2>
+      <ion-list lines="full">
+        <ion-item>
+          <ion-input
+            formControlName="password"
+            type="text"
+            [label]="t.password + ' ' + t.required"
+            labelPlacement="stacked"
+            autocomplete="off"
+            autocapitalize="off"
+            [spellcheck]="false"
+            [helperText]="t.passwordHelp"
+          />
+          <ion-button
+            slot="end"
+            fill="outline"
+            (click)="generate()"
+            [attr.aria-label]="t.generateLabel"
+          >
+            <ion-icon slot="start" name="key-outline" aria-hidden="true" />
+            {{ t.generate }}
+          </ion-button>
+        </ion-item>
+        @for (message of errors('password'); track message) {
+          <p class="em-field-error">{{ message }}</p>
+        }
+      </ion-list>
+
+      <ion-button type="submit" expand="block" class="em-big-button">{{ page.submit }}</ion-button>
+    </form>
+  </main>
+</ion-content>

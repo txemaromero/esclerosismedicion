@@ -1,0 +1,234 @@
+// Ionic core styles (required) and utilities.
+@use '@ionic/angular/css/core.css';
+@use '@ionic/angular/css/normalize.css';
+@use '@ionic/angular/css/structure.css';
+@use '@ionic/angular/css/typography.css';
+@use '@ionic/angular/css/padding.css';
+@use '@ionic/angular/css/flex-utils.css';
+@use '@ionic/angular/css/display.css';
+
+// Base size: 17px; patient-facing text uses .em-readable (≥ 18px).
+html {
+  font-size: 106.25%;
+}
+
+body {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+// Content column, centred on desktop and full width on phones.
+.em-page {
+  max-width: var(--em-content-max-width);
+  margin: 0 auto;
+}
+
+.em-readable {
+  font-size: 1.125rem; // ≥ 18px
+  line-height: 1.6;
+}
+
+// Wide, rounded, easy-to-hit buttons (≥ 56px), as in the original screens.
+ion-button.em-big-button {
+  --border-radius: var(--em-radius);
+  --padding-top: 0.9rem;
+  --padding-bottom: 0.9rem;
+  min-height: var(--em-touch-target);
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  margin: 0.75rem 0;
+}
+
+// Ionic's default card text is a mid grey that falls below 4.5:1 on the tinted cards: use the
+// app's text colour in every card (axe audit, Phase 7).
+ion-card {
+  --color: var(--ion-text-color);
+}
+
+// Placeholders of selects («Elige una opción»): opaque dark grey, 5.6:1 on white.
+ion-select {
+  --placeholder-color: var(--ion-color-medium);
+  --placeholder-opacity: 1;
+}
+
+ion-card.em-card-info {
+  --background: var(--em-card-info);
+  border-radius: var(--em-radius);
+}
+
+ion-card.em-card-result {
+  --background: var(--em-card-result);
+  border-radius: var(--em-radius);
+}
+
+ion-card-title {
+  font-size: 1.25rem;
+}
+
+// Visible keyboard focus everywhere (keyboard navigation).
+:focus-visible {
+  outline: 3px solid var(--ion-color-primary);
+  outline-offset: 2px;
+}
+
+// Hidden but available to screen readers.
+.em-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Field error message under inputs.
+.em-field-error {
+  color: var(--ion-color-danger);
+  font-size: 0.95rem;
+  margin: 0.25rem 1rem 0.5rem;
+}
+
+.em-banner-warning {
+  background: #fff4d6;
+  color: #5b3d00;
+  border-left: 6px solid var(--ion-color-warning);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  margin: 1rem 0;
+}
+
+.em-banner-danger {
+  background: #fdecea;
+  color: #6b1712;
+  border-left: 6px solid var(--ion-color-danger);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  margin: 0 0 1rem;
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 0 0.35rem;
+  }
+
+  p,
+  ul {
+    margin: 0.35rem 0;
+  }
+}
+
+// Professional's results pages: white panels like the charts, tiles and data tables.
+.em-panel {
+  display: block;
+  background: #ffffff;
+  border: 1px solid #dfe7e8;
+  border-radius: var(--em-radius);
+  padding: 0.75rem 1rem 1rem;
+  margin: 0 0 1rem;
+
+  > h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0 0 0.75rem;
+  }
+}
+
+.em-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+
+  > div {
+    background: var(--em-card-result);
+    border-radius: 12px;
+    padding: 0.6rem 0.8rem;
+  }
+
+  dt {
+    font-size: 0.95rem;
+    color: #3d4a4b;
+  }
+
+  dd {
+    margin: 0.15rem 0 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ion-text-color);
+  }
+}
+
+.em-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+
+  th,
+  td {
+    text-align: left;
+    padding: 0.45rem 0.6rem;
+    border-bottom: 1px solid #e7e7e7;
+    vertical-align: middle;
+  }
+
+  thead th {
+    font-weight: 700;
+    color: #3d4a4b;
+    border-bottom-color: #c2c2c2;
+  }
+
+  tbody th {
+    font-weight: 600;
+  }
+}
+
+.em-table-scroll {
+  overflow-x: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// Alerts may list several messages, one per line.
+.em-alert .alert-message {
+  white-space: pre-line;
+  font-size: 1.05rem;
+}
+
+// Large modal for comparing images on desktop (phones already get full-screen modals).
+ion-modal.em-modal-wide {
+  --width: min(1100px, 96vw);
+  --height: min(900px, 92vh);
+}
+
+// Printing the credentials dialog prints only the credentials.
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .em-print-area,
+  .em-print-area * {
+    visibility: visible;
+  }
+  .em-print-area {
+    position: fixed;
+    inset: 0 auto auto 0;
+    width: 100%;
+    padding: 2rem;
+  }
+}

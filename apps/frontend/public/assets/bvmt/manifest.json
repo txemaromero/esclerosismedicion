@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "description": "PROVISIONAL ORIGINAL figures (the trial uses different, simpler ones). Replace with the material licensed by the hospital.",
+  "real": [
+    {
+      "id": "bvmt-01",
+      "file": "assets/bvmt/real/bvmt-01.svg"
+    },
+    {
+      "id": "bvmt-02",
+      "file": "assets/bvmt/real/bvmt-02.svg"
+    },
+    {
+      "id": "bvmt-03",
+      "file": "assets/bvmt/real/bvmt-03.svg"
+    },
+    {
+      "id": "bvmt-04",
+      "file": "assets/bvmt/real/bvmt-04.svg"
+    },
+    {
+      "id": "bvmt-05",
+      "file": "assets/bvmt/real/bvmt-05.svg"
+    },
+    {
+      "id": "bvmt-06",
+      "file": "assets/bvmt/real/bvmt-06.svg"
+    }
+  ],
+  "trial": [
+    {
+      "id": "bvmt-t01",
+      "file": "assets/bvmt/trial/bvmt-t01.svg"
+    },
+    {
+      "id": "bvmt-t02",
+      "file": "assets/bvmt/trial/bvmt-t02.svg"
+    },
+    {
+      "id": "bvmt-t03",
+      "file": "assets/bvmt/trial/bvmt-t03.svg"
+    },
+    {
+      "id": "bvmt-t04",
+      "file": "assets/bvmt/trial/bvmt-t04.svg"
+    },
+    {
+      "id": "bvmt-t05",
+      "file": "assets/bvmt/trial/bvmt-t05.svg"
+    },
+    {
+      "id": "bvmt-t06",
+      "file": "assets/bvmt/trial/bvmt-t06.svg"
+    }
+  ]
+}

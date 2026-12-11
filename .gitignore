@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+www/
+www-e2e/
+.angular/
+out-tsc/
+*.tsbuildinfo
+
+# Tests
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Local data (dev MongoDB without Docker, backups)
+.data/
+backups/
+
+# Environment and secrets — never commit real credentials
+.env
+.env.*
+!.env.example
+docker/certs/*
+!docker/certs/.gitkeep
+
+# Capacitor native projects (web is the deployment target)
+apps/frontend/android/
+apps/frontend/ios/
+
+# Logs and OS/editor noise
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Original design documents: kept locally for reference, not versioned (docs/DECISIONES.md D-012)
+docs/*.pdf
+
+# Provisional PASAT recordings generated locally (D-057)
+apps/frontend/public/assets/audio/pasat/*.wav

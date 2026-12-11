@@ -1,0 +1,42 @@
+.mfa {
+  max-width: 640px;
+  padding-top: 1rem;
+}
+
+h1 {
+  font-size: 1.6rem;
+  color: var(--em-brand);
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin-top: 1.5rem;
+}
+
+em-qr-code {
+  margin: 1rem 0;
+}
+
+.secret {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  word-spacing: 0.3em;
+  color: var(--em-brand);
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+
+ion-list {
+  border-radius: var(--em-radius);
+  margin: 1rem 0 1.5rem;
+}
+
+ion-input {
+  font-size: 1.15rem;
+}
+
+em-recovery-codes {
+  display: block;
+  margin-bottom: 1.5rem;
+}

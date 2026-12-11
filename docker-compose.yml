@@ -1,0 +1,117 @@
+# Production stack: MongoDB + API + Nginx (web app, /api proxy, TLS).
+# Everything is configured through .env (see .env.example) and the certificates in docker/certs/
+# (fullchain.pem, privkey.pem). Guide: docs/DESPLIEGUE.md.
+#   docker compose up -d --build
+name: esclerosismedicion
+
+# Container logs rotate (Nginx access logs hold IPs and URLs with record ids: GDPR retention).
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: '5'
+
+services:
+  mongo:
+    image: mongo:8.0
+    restart: unless-stopped
+    logging: *logging
+    # No published ports: only the backend reaches it, through the internal network.
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:?set MONGO_ROOT_USERNAME in .env}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?set MONGO_ROOT_PASSWORD in .env}
+      MONGO_INITDB_DATABASE: ${MONGO_DB:-esclerosismedicion}
+      # docker/mongo-init creates this least-privilege user (readWrite on the app database only).
+      MONGO_APP_USERNAME: ${MONGO_APP_USERNAME:?set MONGO_APP_USERNAME in .env}
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD:?set MONGO_APP_PASSWORD in .env}
+    volumes:
+      - mongo-data:/data/db
+      - ./docker/mongo-init:/docker-entrypoint-initdb.d:ro
+    networks: [db]
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    image: esclerosismedicion/backend:${APP_VERSION:-latest}
+    restart: unless-stopped
+    init: true
+    logging: *logging
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 30000
+      # The application user; its password must be URL-safe (letters, digits, - _ . ~).
+      MONGO_URI: mongodb://${MONGO_APP_USERNAME}:${MONGO_APP_PASSWORD}@mongo:27017/${MONGO_DB:-esclerosismedicion}?authSource=${MONGO_DB:-esclerosismedicion}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?set JWT_ACCESS_SECRET in .env}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?set JWT_REFRESH_SECRET in .env}
+      MFA_ENCRYPTION_KEY: ${MFA_ENCRYPTION_KEY:?set MFA_ENCRYPTION_KEY in .env}
+      JWT_ACCESS_TTL: ${JWT_ACCESS_TTL:-15m}
+      JWT_REFRESH_TTL: ${JWT_REFRESH_TTL:-7d}
+      SESSION_MAX_AGE: ${SESSION_MAX_AGE:-30d}
+      BCRYPT_COST: ${BCRYPT_COST:-12}
+      # Same origin behind Nginx: no CORS.
+      CORS_ORIGINS: ''
+      # Nginx is the only proxy in front of the API.
+      TRUST_PROXY: 1
+      BODY_LIMIT: ${BODY_LIMIT:-2mb}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      AUDIT_LOG_RETENTION_DAYS: ${AUDIT_LOG_RETENTION_DAYS:-730}
+      TEST_PERIOD_DAYS: ${TEST_PERIOD_DAYS:-365}
+      # Password reset by email (D-087): without SMTP_HOST no emails are sent. The `web` network
+      # reaches the mail server.
+      APP_PUBLIC_URL: ${APP_PUBLIC_URL:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_REQUIRE_TLS: ${SMTP_REQUIRE_TLS:-true}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      TEST_REMINDERS: ${TEST_REMINDERS:-false}
+    networks: [db, web]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    image: esclerosismedicion/web:${APP_VERSION:-latest}
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - '${HTTP_PORT:-80}:8080'
+      - '${HTTPS_PORT:-443}:8443'
+    volumes:
+      - ./docker/certs:/etc/nginx/certs:ro
+      # Licensed or recorded test material can replace the provisional one without rebuilding,
+      # e.g. the PASAT recordings (manifest.json + 1…9 files):
+      # - ./docker/material/pasat:/usr/share/nginx/html/assets/audio/pasat:ro
+    networks: [web]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+
+networks:
+  # Internal: no route to the outside world, only backend ↔ mongo.
+  db:
+    internal: true
+  web: {}
+
+volumes:
+  mongo-data:

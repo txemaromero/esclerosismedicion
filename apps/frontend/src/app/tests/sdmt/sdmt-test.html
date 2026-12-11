@@ -1,0 +1,49 @@
+<div class="sdmt">
+  <section class="key" [attr.aria-label]="t.key">
+    @for (pair of key(); track pair.symbol) {
+      <div class="key-cell">
+        <img [src]="file(pair.symbol)" alt="" />
+        <span class="key-number">{{ pair.number }}</span>
+      </div>
+    }
+  </section>
+
+  <section class="grid">
+    @for (row of rows(); track $index) {
+      <div class="symbols" aria-hidden="true">
+        @for (i of row; track i) {
+          <div class="symbol-cell"><img [src]="file(items()[i] ?? '')" alt="" /></div>
+        }
+      </div>
+      <div class="answers">
+        @for (i of row; track i) {
+          <button
+            type="button"
+            class="answer-cell"
+            [class.next]="i === nextIndex()"
+            [class.editable]="i === nextIndex() - 1"
+            [class.active]="i === activeCell()"
+            [disabled]="!canOpen(i)"
+            [attr.aria-label]="cellLabel(i)"
+            (click)="open(i)"
+          >
+            {{ values()[i] ?? '' }}
+          </button>
+        }
+      </div>
+    }
+  </section>
+
+  @if (activeCell() !== null) {
+    <div class="keypad" role="dialog" [attr.aria-label]="t.keypadTitle">
+      <p class="keypad-title">{{ t.keypadTitle }}</p>
+      <div class="keys">
+        @for (digit of digits; track digit) {
+          <button type="button" class="key-button" (click)="choose(digit)">{{ digit }}</button>
+        }
+      </div>
+      <button type="button" class="close" (click)="close()">{{ t.close }}</button>
+    </div>
+  }
+</div>
+<em-time-bar [remainingSeconds]="remaining()" />

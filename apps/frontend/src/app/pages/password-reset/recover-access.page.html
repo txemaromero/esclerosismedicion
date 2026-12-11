@@ -1,0 +1,53 @@
+<em-app-header [backTo]="loginPath()" />
+<ion-content class="ion-padding">
+  <main class="em-page password-reset">
+    <h1>{{ t.recoverAccess.title }}</h1>
+
+    @switch (state()) {
+      @case ('loading') {
+        <p class="em-readable help" role="status">{{ t.common.loading }}</p>
+      }
+      @case ('form') {
+        <p class="em-readable">{{ t.recoverAccess.intro }}</p>
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <ion-list lines="full">
+            <ion-item>
+              <ion-input
+                formControlName="email"
+                type="email"
+                [label]="t.recoverAccess.email"
+                labelPlacement="stacked"
+                autocomplete="email"
+                inputmode="email"
+                autocapitalize="off"
+                [spellcheck]="false"
+                [clearInput]="true"
+              />
+            </ion-item>
+          </ion-list>
+          <ion-button type="submit" expand="block" class="em-big-button">
+            {{ t.recoverAccess.submit }}
+          </ion-button>
+        </form>
+        <p class="em-readable help">{{ t.recoverAccess.help[userType()] }}</p>
+      }
+      @case ('sent') {
+        <section role="status">
+          <h2>{{ t.recoverAccess.sentTitle }}</h2>
+          <p class="em-readable">{{ t.recoverAccess.sent(linkTtlMinutes()) }}</p>
+          <p class="em-readable help">{{ t.recoverAccess.spam }}</p>
+        </section>
+        <p class="em-readable help">{{ t.recoverAccess.help[userType()] }}</p>
+        <ion-button expand="block" class="em-big-button" [routerLink]="loginPath()">
+          {{ t.recoverAccess.backToLogin }}
+        </ion-button>
+      }
+      @case ('off') {
+        <p class="em-readable">{{ t.recoverAccess.off[userType()] }}</p>
+        <ion-button expand="block" class="em-big-button" [routerLink]="loginPath()">
+          {{ t.recoverAccess.backToLogin }}
+        </ion-button>
+      }
+    }
+  </main>
+</ion-content>

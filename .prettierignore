@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+.angular
+www
+www-e2e
+playwright-report
+test-results
+.data
+package-lock.json
+docs/*.pdf

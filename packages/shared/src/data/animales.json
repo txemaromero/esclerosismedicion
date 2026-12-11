@@ -1,0 +1,1349 @@
+{
+  "description": "Spanish animal names accepted in the COWAT \"Animales\" category (singular and plural). Generic names such as \"pájaro\" or \"pez\" are accepted. Matching ignores case and accents. Extend freely: one entry per animal.",
+  "animals": [
+    {
+      "singular": "abadejo",
+      "plural": "abadejos"
+    },
+    {
+      "singular": "abeja",
+      "plural": "abejas"
+    },
+    {
+      "singular": "abejorro",
+      "plural": "abejorros"
+    },
+    {
+      "singular": "abubilla",
+      "plural": "abubillas"
+    },
+    {
+      "singular": "ácaro",
+      "plural": "ácaros"
+    },
+    {
+      "singular": "águila",
+      "plural": "águilas"
+    },
+    {
+      "singular": "ajolote",
+      "plural": "ajolotes"
+    },
+    {
+      "singular": "alacrán",
+      "plural": "alacranes"
+    },
+    {
+      "singular": "albatros",
+      "plural": "albatros"
+    },
+    {
+      "singular": "alce",
+      "plural": "alces"
+    },
+    {
+      "singular": "almeja",
+      "plural": "almejas"
+    },
+    {
+      "singular": "alondra",
+      "plural": "alondras"
+    },
+    {
+      "singular": "alpaca",
+      "plural": "alpacas"
+    },
+    {
+      "singular": "anaconda",
+      "plural": "anacondas"
+    },
+    {
+      "singular": "ánade",
+      "plural": "ánades"
+    },
+    {
+      "singular": "anchoa",
+      "plural": "anchoas"
+    },
+    {
+      "singular": "anémona",
+      "plural": "anémonas"
+    },
+    {
+      "singular": "anguila",
+      "plural": "anguilas"
+    },
+    {
+      "singular": "antílope",
+      "plural": "antílopes"
+    },
+    {
+      "singular": "araña",
+      "plural": "arañas"
+    },
+    {
+      "singular": "ardilla",
+      "plural": "ardillas"
+    },
+    {
+      "singular": "arenque",
+      "plural": "arenques"
+    },
+    {
+      "singular": "armadillo",
+      "plural": "armadillos"
+    },
+    {
+      "singular": "armiño",
+      "plural": "armiños"
+    },
+    {
+      "singular": "asno",
+      "plural": "asnos"
+    },
+    {
+      "singular": "atún",
+      "plural": "atunes"
+    },
+    {
+      "singular": "ave",
+      "plural": "aves"
+    },
+    {
+      "singular": "avestruz",
+      "plural": "avestruces"
+    },
+    {
+      "singular": "avispa",
+      "plural": "avispas"
+    },
+    {
+      "singular": "avispón",
+      "plural": "avispones"
+    },
+    {
+      "singular": "avutarda",
+      "plural": "avutardas"
+    },
+    {
+      "singular": "azor",
+      "plural": "azores"
+    },
+    {
+      "singular": "babosa",
+      "plural": "babosas"
+    },
+    {
+      "singular": "babuino",
+      "plural": "babuinos"
+    },
+    {
+      "singular": "bacalao",
+      "plural": "bacalaos"
+    },
+    {
+      "singular": "bagre",
+      "plural": "bagres"
+    },
+    {
+      "singular": "ballena",
+      "plural": "ballenas"
+    },
+    {
+      "singular": "barbo",
+      "plural": "barbos"
+    },
+    {
+      "singular": "barracuda",
+      "plural": "barracudas"
+    },
+    {
+      "singular": "becerro",
+      "plural": "becerros"
+    },
+    {
+      "singular": "besugo",
+      "plural": "besugos"
+    },
+    {
+      "singular": "bisonte",
+      "plural": "bisontes"
+    },
+    {
+      "singular": "boa",
+      "plural": "boas"
+    },
+    {
+      "singular": "bogavante",
+      "plural": "bogavantes"
+    },
+    {
+      "singular": "bonito",
+      "plural": "bonitos"
+    },
+    {
+      "singular": "boquerón",
+      "plural": "boquerones"
+    },
+    {
+      "singular": "borrego",
+      "plural": "borregos"
+    },
+    {
+      "singular": "buey",
+      "plural": "bueyes"
+    },
+    {
+      "singular": "búfalo",
+      "plural": "búfalos"
+    },
+    {
+      "singular": "búho",
+      "plural": "búhos"
+    },
+    {
+      "singular": "buitre",
+      "plural": "buitres"
+    },
+    {
+      "singular": "burro",
+      "plural": "burros"
+    },
+    {
+      "singular": "caballa",
+      "plural": "caballas"
+    },
+    {
+      "singular": "caballito de mar",
+      "plural": "caballitos de mar"
+    },
+    {
+      "singular": "caballo",
+      "plural": "caballos"
+    },
+    {
+      "singular": "cabra",
+      "plural": "cabras"
+    },
+    {
+      "singular": "cabrito",
+      "plural": "cabritos"
+    },
+    {
+      "singular": "cacatúa",
+      "plural": "cacatúas"
+    },
+    {
+      "singular": "cachalote",
+      "plural": "cachalotes"
+    },
+    {
+      "singular": "cachorro",
+      "plural": "cachorros"
+    },
+    {
+      "singular": "caimán",
+      "plural": "caimanes"
+    },
+    {
+      "singular": "calamar",
+      "plural": "calamares"
+    },
+    {
+      "singular": "camaleón",
+      "plural": "camaleones"
+    },
+    {
+      "singular": "camarón",
+      "plural": "camarones"
+    },
+    {
+      "singular": "camello",
+      "plural": "camellos"
+    },
+    {
+      "singular": "canario",
+      "plural": "canarios"
+    },
+    {
+      "singular": "cangrejo",
+      "plural": "cangrejos"
+    },
+    {
+      "singular": "canguro",
+      "plural": "canguros"
+    },
+    {
+      "singular": "capibara",
+      "plural": "capibaras"
+    },
+    {
+      "singular": "caracol",
+      "plural": "caracoles"
+    },
+    {
+      "singular": "caribú",
+      "plural": "caribúes"
+    },
+    {
+      "singular": "carnero",
+      "plural": "carneros"
+    },
+    {
+      "singular": "carpa",
+      "plural": "carpas"
+    },
+    {
+      "singular": "castor",
+      "plural": "castores"
+    },
+    {
+      "singular": "casuario",
+      "plural": "casuarios"
+    },
+    {
+      "singular": "cebra",
+      "plural": "cebras"
+    },
+    {
+      "singular": "cebú",
+      "plural": "cebúes"
+    },
+    {
+      "singular": "centollo",
+      "plural": "centollos"
+    },
+    {
+      "singular": "cerdo",
+      "plural": "cerdos"
+    },
+    {
+      "singular": "cernícalo",
+      "plural": "cernícalos"
+    },
+    {
+      "singular": "chacal",
+      "plural": "chacales"
+    },
+    {
+      "singular": "charrán",
+      "plural": "charranes"
+    },
+    {
+      "singular": "chimpancé",
+      "plural": "chimpancés"
+    },
+    {
+      "singular": "chinche",
+      "plural": "chinches"
+    },
+    {
+      "singular": "chinchilla",
+      "plural": "chinchillas"
+    },
+    {
+      "singular": "chipirón",
+      "plural": "chipirones"
+    },
+    {
+      "singular": "chivo",
+      "plural": "chivos"
+    },
+    {
+      "singular": "ciempiés",
+      "plural": "ciempiés"
+    },
+    {
+      "singular": "ciervo",
+      "plural": "ciervos"
+    },
+    {
+      "singular": "cigala",
+      "plural": "cigalas"
+    },
+    {
+      "singular": "cigarra",
+      "plural": "cigarras"
+    },
+    {
+      "singular": "cigüeña",
+      "plural": "cigüeñas"
+    },
+    {
+      "singular": "cisne",
+      "plural": "cisnes"
+    },
+    {
+      "singular": "cobaya",
+      "plural": "cobayas"
+    },
+    {
+      "singular": "cobra",
+      "plural": "cobras"
+    },
+    {
+      "singular": "cochinilla",
+      "plural": "cochinillas"
+    },
+    {
+      "singular": "cocodrilo",
+      "plural": "cocodrilos"
+    },
+    {
+      "singular": "codorniz",
+      "plural": "codornices"
+    },
+    {
+      "singular": "colibrí",
+      "plural": "colibríes"
+    },
+    {
+      "singular": "comadreja",
+      "plural": "comadrejas"
+    },
+    {
+      "singular": "cóndor",
+      "plural": "cóndores"
+    },
+    {
+      "singular": "conejillo de indias",
+      "plural": "conejillos de indias"
+    },
+    {
+      "singular": "conejo",
+      "plural": "conejos"
+    },
+    {
+      "singular": "coral",
+      "plural": "corales"
+    },
+    {
+      "singular": "cordero",
+      "plural": "corderos"
+    },
+    {
+      "singular": "cormorán",
+      "plural": "cormoranes"
+    },
+    {
+      "singular": "corneja",
+      "plural": "cornejas"
+    },
+    {
+      "singular": "correcaminos",
+      "plural": "correcaminos"
+    },
+    {
+      "singular": "corzo",
+      "plural": "corzos"
+    },
+    {
+      "singular": "coyote",
+      "plural": "coyotes"
+    },
+    {
+      "singular": "cucaracha",
+      "plural": "cucarachas"
+    },
+    {
+      "singular": "cuco",
+      "plural": "cucos"
+    },
+    {
+      "singular": "cuervo",
+      "plural": "cuervos"
+    },
+    {
+      "singular": "culebra",
+      "plural": "culebras"
+    },
+    {
+      "singular": "delfín",
+      "plural": "delfines"
+    },
+    {
+      "singular": "dingo",
+      "plural": "dingos"
+    },
+    {
+      "singular": "dorada",
+      "plural": "doradas"
+    },
+    {
+      "singular": "dragón de komodo",
+      "plural": "dragones de komodo"
+    },
+    {
+      "singular": "dromedario",
+      "plural": "dromedarios"
+    },
+    {
+      "singular": "elefante",
+      "plural": "elefantes"
+    },
+    {
+      "singular": "emú",
+      "plural": "emúes"
+    },
+    {
+      "singular": "equidna",
+      "plural": "equidnas"
+    },
+    {
+      "singular": "erizo",
+      "plural": "erizos"
+    },
+    {
+      "singular": "erizo de mar",
+      "plural": "erizos de mar"
+    },
+    {
+      "singular": "escarabajo",
+      "plural": "escarabajos"
+    },
+    {
+      "singular": "escorpión",
+      "plural": "escorpiones"
+    },
+    {
+      "singular": "esponja",
+      "plural": "esponjas"
+    },
+    {
+      "singular": "estornino",
+      "plural": "estorninos"
+    },
+    {
+      "singular": "estrella de mar",
+      "plural": "estrellas de mar"
+    },
+    {
+      "singular": "esturión",
+      "plural": "esturiones"
+    },
+    {
+      "singular": "faisán",
+      "plural": "faisanes"
+    },
+    {
+      "singular": "flamenco",
+      "plural": "flamencos"
+    },
+    {
+      "singular": "foca",
+      "plural": "focas"
+    },
+    {
+      "singular": "gacela",
+      "plural": "gacelas"
+    },
+    {
+      "singular": "galápago",
+      "plural": "galápagos"
+    },
+    {
+      "singular": "gallina",
+      "plural": "gallinas"
+    },
+    {
+      "singular": "gallo",
+      "plural": "gallos"
+    },
+    {
+      "singular": "gamba",
+      "plural": "gambas"
+    },
+    {
+      "singular": "gamo",
+      "plural": "gamos"
+    },
+    {
+      "singular": "ganso",
+      "plural": "gansos"
+    },
+    {
+      "singular": "garduña",
+      "plural": "garduñas"
+    },
+    {
+      "singular": "garrapata",
+      "plural": "garrapatas"
+    },
+    {
+      "singular": "garza",
+      "plural": "garzas"
+    },
+    {
+      "singular": "gato",
+      "plural": "gatos"
+    },
+    {
+      "singular": "gavilán",
+      "plural": "gavilanes"
+    },
+    {
+      "singular": "gaviota",
+      "plural": "gaviotas"
+    },
+    {
+      "singular": "geco",
+      "plural": "gecos"
+    },
+    {
+      "singular": "gibón",
+      "plural": "gibones"
+    },
+    {
+      "singular": "golondrina",
+      "plural": "golondrinas"
+    },
+    {
+      "singular": "gorila",
+      "plural": "gorilas"
+    },
+    {
+      "singular": "gorrión",
+      "plural": "gorriones"
+    },
+    {
+      "singular": "grajo",
+      "plural": "grajos"
+    },
+    {
+      "singular": "grillo",
+      "plural": "grillos"
+    },
+    {
+      "singular": "grulla",
+      "plural": "grullas"
+    },
+    {
+      "singular": "guacamayo",
+      "plural": "guacamayos"
+    },
+    {
+      "singular": "guanaco",
+      "plural": "guanacos"
+    },
+    {
+      "singular": "guepardo",
+      "plural": "guepardos"
+    },
+    {
+      "singular": "gusano",
+      "plural": "gusanos"
+    },
+    {
+      "singular": "gusano de seda",
+      "plural": "gusanos de seda"
+    },
+    {
+      "singular": "halcón",
+      "plural": "halcones"
+    },
+    {
+      "singular": "hámster",
+      "plural": "hámsteres"
+    },
+    {
+      "singular": "hiena",
+      "plural": "hienas"
+    },
+    {
+      "singular": "hipocampo",
+      "plural": "hipocampos"
+    },
+    {
+      "singular": "hipopótamo",
+      "plural": "hipopótamos"
+    },
+    {
+      "singular": "hormiga",
+      "plural": "hormigas"
+    },
+    {
+      "singular": "hurón",
+      "plural": "hurones"
+    },
+    {
+      "singular": "ibis",
+      "plural": "ibis"
+    },
+    {
+      "singular": "iguana",
+      "plural": "iguanas"
+    },
+    {
+      "singular": "impala",
+      "plural": "impalas"
+    },
+    {
+      "singular": "jabalí",
+      "plural": "jabalíes"
+    },
+    {
+      "singular": "jaguar",
+      "plural": "jaguares"
+    },
+    {
+      "singular": "jilguero",
+      "plural": "jilgueros"
+    },
+    {
+      "singular": "jirafa",
+      "plural": "jirafas"
+    },
+    {
+      "singular": "jurel",
+      "plural": "jureles"
+    },
+    {
+      "singular": "koala",
+      "plural": "koalas"
+    },
+    {
+      "singular": "lagartija",
+      "plural": "lagartijas"
+    },
+    {
+      "singular": "lagarto",
+      "plural": "lagartos"
+    },
+    {
+      "singular": "lamprea",
+      "plural": "lampreas"
+    },
+    {
+      "singular": "langosta",
+      "plural": "langostas"
+    },
+    {
+      "singular": "langostino",
+      "plural": "langostinos"
+    },
+    {
+      "singular": "lechón",
+      "plural": "lechones"
+    },
+    {
+      "singular": "lechuza",
+      "plural": "lechuzas"
+    },
+    {
+      "singular": "lémur",
+      "plural": "lémures"
+    },
+    {
+      "singular": "lenguado",
+      "plural": "lenguados"
+    },
+    {
+      "singular": "león",
+      "plural": "leones"
+    },
+    {
+      "singular": "león marino",
+      "plural": "leones marinos"
+    },
+    {
+      "singular": "leopardo",
+      "plural": "leopardos"
+    },
+    {
+      "singular": "libélula",
+      "plural": "libélulas"
+    },
+    {
+      "singular": "liebre",
+      "plural": "liebres"
+    },
+    {
+      "singular": "lince",
+      "plural": "linces"
+    },
+    {
+      "singular": "lirón",
+      "plural": "lirones"
+    },
+    {
+      "singular": "llama",
+      "plural": "llamas"
+    },
+    {
+      "singular": "lobo",
+      "plural": "lobos"
+    },
+    {
+      "singular": "lombriz",
+      "plural": "lombrices"
+    },
+    {
+      "singular": "loro",
+      "plural": "loros"
+    },
+    {
+      "singular": "lubina",
+      "plural": "lubinas"
+    },
+    {
+      "singular": "luciérnaga",
+      "plural": "luciérnagas"
+    },
+    {
+      "singular": "lucio",
+      "plural": "lucios"
+    },
+    {
+      "singular": "macaco",
+      "plural": "macacos"
+    },
+    {
+      "singular": "mamut",
+      "plural": "mamutes"
+    },
+    {
+      "singular": "manatí",
+      "plural": "manatíes"
+    },
+    {
+      "singular": "mandril",
+      "plural": "mandriles"
+    },
+    {
+      "singular": "mangosta",
+      "plural": "mangostas"
+    },
+    {
+      "singular": "mantarraya",
+      "plural": "mantarrayas"
+    },
+    {
+      "singular": "mantis",
+      "plural": "mantis"
+    },
+    {
+      "singular": "mapache",
+      "plural": "mapaches"
+    },
+    {
+      "singular": "mariposa",
+      "plural": "mariposas"
+    },
+    {
+      "singular": "mariquita",
+      "plural": "mariquitas"
+    },
+    {
+      "singular": "marmota",
+      "plural": "marmotas"
+    },
+    {
+      "singular": "marsopa",
+      "plural": "marsopas"
+    },
+    {
+      "singular": "marta",
+      "plural": "martas"
+    },
+    {
+      "singular": "martín pescador",
+      "plural": "martines pescadores"
+    },
+    {
+      "singular": "medusa",
+      "plural": "medusas"
+    },
+    {
+      "singular": "mejillón",
+      "plural": "mejillones"
+    },
+    {
+      "singular": "merluza",
+      "plural": "merluzas"
+    },
+    {
+      "singular": "mero",
+      "plural": "meros"
+    },
+    {
+      "singular": "milano",
+      "plural": "milanos"
+    },
+    {
+      "singular": "milpiés",
+      "plural": "milpiés"
+    },
+    {
+      "singular": "mirlo",
+      "plural": "mirlos"
+    },
+    {
+      "singular": "mochuelo",
+      "plural": "mochuelos"
+    },
+    {
+      "singular": "mofeta",
+      "plural": "mofetas"
+    },
+    {
+      "singular": "mono",
+      "plural": "monos"
+    },
+    {
+      "singular": "morena",
+      "plural": "morenas"
+    },
+    {
+      "singular": "morsa",
+      "plural": "morsas"
+    },
+    {
+      "singular": "mosca",
+      "plural": "moscas"
+    },
+    {
+      "singular": "mosquito",
+      "plural": "mosquitos"
+    },
+    {
+      "singular": "mula",
+      "plural": "mulas"
+    },
+    {
+      "singular": "mulo",
+      "plural": "mulos"
+    },
+    {
+      "singular": "murciélago",
+      "plural": "murciélagos"
+    },
+    {
+      "singular": "musaraña",
+      "plural": "musarañas"
+    },
+    {
+      "singular": "nécora",
+      "plural": "nécoras"
+    },
+    {
+      "singular": "nutria",
+      "plural": "nutrias"
+    },
+    {
+      "singular": "ñandú",
+      "plural": "ñandúes"
+    },
+    {
+      "singular": "ñu",
+      "plural": "ñus"
+    },
+    {
+      "singular": "oca",
+      "plural": "ocas"
+    },
+    {
+      "singular": "ocelote",
+      "plural": "ocelotes"
+    },
+    {
+      "singular": "okapi",
+      "plural": "okapis"
+    },
+    {
+      "singular": "orangután",
+      "plural": "orangutanes"
+    },
+    {
+      "singular": "orca",
+      "plural": "orcas"
+    },
+    {
+      "singular": "ornitorrinco",
+      "plural": "ornitorrincos"
+    },
+    {
+      "singular": "oruga",
+      "plural": "orugas"
+    },
+    {
+      "singular": "oso",
+      "plural": "osos"
+    },
+    {
+      "singular": "oso hormiguero",
+      "plural": "osos hormigueros"
+    },
+    {
+      "singular": "oso panda",
+      "plural": "osos panda"
+    },
+    {
+      "singular": "oso polar",
+      "plural": "osos polares"
+    },
+    {
+      "singular": "ostra",
+      "plural": "ostras"
+    },
+    {
+      "singular": "oveja",
+      "plural": "ovejas"
+    },
+    {
+      "singular": "pájaro",
+      "plural": "pájaros"
+    },
+    {
+      "singular": "pájaro carpintero",
+      "plural": "pájaros carpinteros"
+    },
+    {
+      "singular": "paloma",
+      "plural": "palomas"
+    },
+    {
+      "singular": "panda",
+      "plural": "pandas"
+    },
+    {
+      "singular": "pantera",
+      "plural": "panteras"
+    },
+    {
+      "singular": "pargo",
+      "plural": "pargos"
+    },
+    {
+      "singular": "pato",
+      "plural": "patos"
+    },
+    {
+      "singular": "pavo",
+      "plural": "pavos"
+    },
+    {
+      "singular": "pavo real",
+      "plural": "pavos reales"
+    },
+    {
+      "singular": "pelícano",
+      "plural": "pelícanos"
+    },
+    {
+      "singular": "perca",
+      "plural": "percas"
+    },
+    {
+      "singular": "percebe",
+      "plural": "percebes"
+    },
+    {
+      "singular": "perdiz",
+      "plural": "perdices"
+    },
+    {
+      "singular": "perezoso",
+      "plural": "perezosos"
+    },
+    {
+      "singular": "periquito",
+      "plural": "periquitos"
+    },
+    {
+      "singular": "perro",
+      "plural": "perros"
+    },
+    {
+      "singular": "petirrojo",
+      "plural": "petirrojos"
+    },
+    {
+      "singular": "pez",
+      "plural": "peces"
+    },
+    {
+      "singular": "pez espada",
+      "plural": "peces espada"
+    },
+    {
+      "singular": "pez payaso",
+      "plural": "peces payaso"
+    },
+    {
+      "singular": "pichón",
+      "plural": "pichones"
+    },
+    {
+      "singular": "pingüino",
+      "plural": "pingüinos"
+    },
+    {
+      "singular": "pinzón",
+      "plural": "pinzones"
+    },
+    {
+      "singular": "piojo",
+      "plural": "piojos"
+    },
+    {
+      "singular": "piraña",
+      "plural": "pirañas"
+    },
+    {
+      "singular": "pitón",
+      "plural": "pitones"
+    },
+    {
+      "singular": "polilla",
+      "plural": "polillas"
+    },
+    {
+      "singular": "pollo",
+      "plural": "pollos"
+    },
+    {
+      "singular": "poni",
+      "plural": "ponis"
+    },
+    {
+      "singular": "potro",
+      "plural": "potros"
+    },
+    {
+      "singular": "puercoespín",
+      "plural": "puercoespines"
+    },
+    {
+      "singular": "pulga",
+      "plural": "pulgas"
+    },
+    {
+      "singular": "pulgón",
+      "plural": "pulgones"
+    },
+    {
+      "singular": "pulpo",
+      "plural": "pulpos"
+    },
+    {
+      "singular": "puma",
+      "plural": "pumas"
+    },
+    {
+      "singular": "quetzal",
+      "plural": "quetzales"
+    },
+    {
+      "singular": "rana",
+      "plural": "ranas"
+    },
+    {
+      "singular": "rape",
+      "plural": "rapes"
+    },
+    {
+      "singular": "rata",
+      "plural": "ratas"
+    },
+    {
+      "singular": "ratón",
+      "plural": "ratones"
+    },
+    {
+      "singular": "raya",
+      "plural": "rayas"
+    },
+    {
+      "singular": "rémora",
+      "plural": "rémoras"
+    },
+    {
+      "singular": "renacuajo",
+      "plural": "renacuajos"
+    },
+    {
+      "singular": "reno",
+      "plural": "renos"
+    },
+    {
+      "singular": "rinoceronte",
+      "plural": "rinocerontes"
+    },
+    {
+      "singular": "rodaballo",
+      "plural": "rodaballos"
+    },
+    {
+      "singular": "ruiseñor",
+      "plural": "ruiseñores"
+    },
+    {
+      "singular": "salamandra",
+      "plural": "salamandras"
+    },
+    {
+      "singular": "salmón",
+      "plural": "salmones"
+    },
+    {
+      "singular": "salmonete",
+      "plural": "salmonetes"
+    },
+    {
+      "singular": "saltamontes",
+      "plural": "saltamontes"
+    },
+    {
+      "singular": "sanguijuela",
+      "plural": "sanguijuelas"
+    },
+    {
+      "singular": "sapo",
+      "plural": "sapos"
+    },
+    {
+      "singular": "sardina",
+      "plural": "sardinas"
+    },
+    {
+      "singular": "sepia",
+      "plural": "sepias"
+    },
+    {
+      "singular": "serpiente",
+      "plural": "serpientes"
+    },
+    {
+      "singular": "serpiente de cascabel",
+      "plural": "serpientes de cascabel"
+    },
+    {
+      "singular": "siluro",
+      "plural": "siluros"
+    },
+    {
+      "singular": "suricata",
+      "plural": "suricatas"
+    },
+    {
+      "singular": "tábano",
+      "plural": "tábanos"
+    },
+    {
+      "singular": "tapir",
+      "plural": "tapires"
+    },
+    {
+      "singular": "tarántula",
+      "plural": "tarántulas"
+    },
+    {
+      "singular": "tejón",
+      "plural": "tejones"
+    },
+    {
+      "singular": "termita",
+      "plural": "termitas"
+    },
+    {
+      "singular": "ternero",
+      "plural": "terneros"
+    },
+    {
+      "singular": "tiburón",
+      "plural": "tiburones"
+    },
+    {
+      "singular": "tigre",
+      "plural": "tigres"
+    },
+    {
+      "singular": "tití",
+      "plural": "titíes"
+    },
+    {
+      "singular": "topo",
+      "plural": "topos"
+    },
+    {
+      "singular": "tordo",
+      "plural": "tordos"
+    },
+    {
+      "singular": "toro",
+      "plural": "toros"
+    },
+    {
+      "singular": "tórtola",
+      "plural": "tórtolas"
+    },
+    {
+      "singular": "tortuga",
+      "plural": "tortugas"
+    },
+    {
+      "singular": "tritón",
+      "plural": "tritones"
+    },
+    {
+      "singular": "trucha",
+      "plural": "truchas"
+    },
+    {
+      "singular": "tucán",
+      "plural": "tucanes"
+    },
+    {
+      "singular": "urraca",
+      "plural": "urracas"
+    },
+    {
+      "singular": "vaca",
+      "plural": "vacas"
+    },
+    {
+      "singular": "venado",
+      "plural": "venados"
+    },
+    {
+      "singular": "vencejo",
+      "plural": "vencejos"
+    },
+    {
+      "singular": "víbora",
+      "plural": "víboras"
+    },
+    {
+      "singular": "vicuña",
+      "plural": "vicuñas"
+    },
+    {
+      "singular": "vieira",
+      "plural": "vieiras"
+    },
+    {
+      "singular": "visón",
+      "plural": "visones"
+    },
+    {
+      "singular": "yak",
+      "plural": "yaks"
+    },
+    {
+      "singular": "yegua",
+      "plural": "yeguas"
+    },
+    {
+      "singular": "zángano",
+      "plural": "zánganos"
+    },
+    {
+      "singular": "zarigüeya",
+      "plural": "zarigüeyas"
+    },
+    {
+      "singular": "zorro",
+      "plural": "zorros"
+    }
+  ]
+}

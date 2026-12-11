@@ -1,0 +1,44 @@
+@if (item(); as current) {
+  <div class="clnt">
+    <p class="progress">{{ t.progress(index() + 1, items().length) }}</p>
+    <h2 class="question">{{ current.question }}</h2>
+    <img class="stimulus" [src]="current.image" [alt]="t.imageAlt" width="320" height="320" />
+
+    <div class="status" aria-live="polite">
+      @switch (phase()) {
+        @case ('listening') {
+          <p class="listening"><span class="dot" aria-hidden="true"></span> {{ t.listening }}</p>
+        }
+        @case ('feedback') {
+          <p class="feedback" [class.ok]="correct()" [class.ko]="!correct()">
+            @if (transcript()) {
+              <span class="answer">{{ transcript() }}</span>
+            }
+            <span>{{ correct() ? t.correct : t.incorrect }}</span>
+          </p>
+        }
+        @default {
+          @if (micError()) {
+            <p class="em-banner-warning" role="alert">{{ t.micError }}</p>
+          } @else if (noSpeech()) {
+            <p class="em-banner-warning">{{ t.noSpeech }}</p>
+          }
+        }
+      }
+      @if (hint(); as letter) {
+        @if (phase() !== 'feedback') {
+          <p class="hint">{{ t.hint(letter) }}</p>
+        }
+      }
+    </div>
+
+    <ion-button
+      class="respond"
+      size="large"
+      [disabled]="phase() !== 'waiting' || micError()"
+      (click)="respond()"
+    >
+      {{ t.respond }}
+    </ion-button>
+  </div>
+}

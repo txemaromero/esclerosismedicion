@@ -1,0 +1,79 @@
+.runner {
+  padding-bottom: 1rem;
+}
+
+.runner-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+
+  h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--em-brand);
+  }
+}
+
+.trial-badge {
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  background: #fff4d6;
+  color: #5b3d00;
+  font-weight: 600;
+}
+
+.centered {
+  max-width: 560px;
+  margin: 2rem auto;
+  text-align: center;
+}
+
+.result {
+  max-width: 560px;
+  margin: 1rem auto;
+  text-align: center;
+
+  .score-label {
+    font-size: 1.15rem;
+    margin: 0;
+  }
+
+  .score {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: #1b5e20;
+    margin: 0.25rem 0 0.75rem;
+  }
+
+  .note {
+    color: var(--ion-color-medium-shade);
+  }
+}
+
+.bvmt-images {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+
+  figure {
+    margin: 0;
+    max-width: 300px;
+    text-align: center;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    border: 1px solid #cfd8dc;
+    border-radius: 8px;
+  }
+}
+
+ion-button.em-big-button {
+  max-width: 560px;
+  margin-inline: auto;
+}

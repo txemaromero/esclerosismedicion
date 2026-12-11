@@ -1,0 +1,14 @@
+{
+  "description": "PASAT digit recordings (1-9). Provisional files are generated locally with scripts/generate-pasat-audio.ps1 and are NOT versioned; replace them with recordings validated by the hospital (any format the browser plays, e.g. mp3) and update the paths. If a file is missing, the app falls back to the browser's speech synthesis (es-ES).",
+  "files": {
+    "1": "assets/audio/pasat/1.wav",
+    "2": "assets/audio/pasat/2.wav",
+    "3": "assets/audio/pasat/3.wav",
+    "4": "assets/audio/pasat/4.wav",
+    "5": "assets/audio/pasat/5.wav",
+    "6": "assets/audio/pasat/6.wav",
+    "7": "assets/audio/pasat/7.wav",
+    "8": "assets/audio/pasat/8.wav",
+    "9": "assets/audio/pasat/9.wav"
+  }
+}

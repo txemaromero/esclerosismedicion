@@ -1,0 +1,35 @@
+.patient-form {
+  max-width: 760px;
+  padding-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.6rem;
+  color: var(--em-brand);
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin: 1.75rem 0 0.5rem;
+  color: var(--ion-color-medium-shade);
+}
+
+ion-list {
+  border-radius: var(--em-radius);
+}
+
+ion-input,
+ion-select,
+ion-textarea {
+  font-size: 1.1rem;
+}
+
+.intro {
+  color: var(--ion-color-medium-shade);
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}

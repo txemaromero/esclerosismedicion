@@ -1,0 +1,72 @@
+.cowat {
+  max-width: 820px;
+  margin: 0 auto;
+  padding-bottom: 5rem;
+  text-align: center;
+}
+
+.progress {
+  color: var(--ion-color-medium-shade);
+  margin: 0.25rem 0;
+}
+
+.category {
+  font-size: clamp(2rem, 7vw, 3.4rem);
+  font-weight: 800;
+  color: var(--em-brand);
+  margin: 0.5rem 0;
+  line-height: 1.15;
+}
+
+.say {
+  margin: 0.5rem 0 1rem;
+}
+
+.listening {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ion-color-success);
+  font-weight: 600;
+
+  .dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--ion-color-success);
+    animation: pulse 1.2s infinite;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.words {
+  min-height: 220px;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 3px solid #90a4ae;
+  border-radius: var(--em-radius);
+  background: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.word {
+  font-size: 1.3rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 8px;
+  background: var(--em-card-info);
+
+  &.interim {
+    color: var(--ion-color-medium-shade);
+    background: transparent;
+    border: 1px dashed #b0bec5;
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "@esclerosismedicion/frontend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ionic + Angular web app (patients and professionals) for esclerosismedicion.",
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build",
+    "build:dev": "ng build --configuration development",
+    "build:e2e": "ng build --configuration development,e2e",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test --watch=false",
+    "test:watch": "ng test",
+    "test:coverage": "ng test --watch=false --coverage",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.spec.json --noEmit",
+    "ng": "ng"
+  },
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@capacitor/core": "^9.1.1",
+    "@esclerosismedicion/shared": "*",
+    "@ionic/angular": "^9.0.15",
+    "chart.js": "^4.6.3",
+    "ionicons": "^8.1.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "uqr": "^0.1.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "angular-eslint": "^22.8.0",
+    "jsdom": "^31.0.1"
+  }
+}

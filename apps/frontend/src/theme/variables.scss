@@ -1,0 +1,70 @@
+// Theme based on the screenshots of the original design: white header with the brand in teal,
+// wide rounded buttons in light blue / light green, light-green result cards.
+// Every text/background pair below meets WCAG AA (4.5:1) for normal text.
+
+:root {
+  // Brand teal (white text on it: 4.7:1).
+  --ion-color-primary: #1b7f86;
+  --ion-color-primary-rgb: 27, 127, 134;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #187076;
+  --ion-color-primary-tint: #328c92;
+
+  // Light blue buttons (dark teal text on it: 8.2:1).
+  --ion-color-secondary: #d8eef5;
+  --ion-color-secondary-rgb: 216, 238, 245;
+  --ion-color-secondary-contrast: #0d4a52;
+  --ion-color-secondary-contrast-rgb: 13, 74, 82;
+  --ion-color-secondary-shade: #bed1d8;
+  --ion-color-secondary-tint: #dcf0f6;
+
+  // Light green buttons and cards (dark green text on it: 8.1:1).
+  --ion-color-tertiary: #dcf2d5;
+  --ion-color-tertiary-rgb: 220, 242, 213;
+  --ion-color-tertiary-contrast: #1d4f22;
+  --ion-color-tertiary-contrast-rgb: 29, 79, 34;
+  --ion-color-tertiary-shade: #c2d5bb;
+  --ion-color-tertiary-tint: #e0f3d9;
+
+  --ion-color-success: #2e7d32;
+  --ion-color-success-rgb: 46, 125, 50;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #296e2c;
+  --ion-color-success-tint: #438a47;
+
+  --ion-color-warning: #8a5a00;
+  --ion-color-warning-rgb: 138, 90, 0;
+  --ion-color-warning-contrast: #ffffff;
+  --ion-color-warning-contrast-rgb: 255, 255, 255;
+  --ion-color-warning-shade: #794f00;
+  --ion-color-warning-tint: #966b1a;
+
+  --ion-color-danger: #b3261e;
+  --ion-color-danger-rgb: 179, 38, 30;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #9e211a;
+  --ion-color-danger-tint: #bb3c35;
+
+  --ion-color-medium: #5f6b6d;
+  --ion-color-medium-rgb: 95, 107, 109;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #545e60;
+  --ion-color-medium-tint: #6f7a7c;
+
+  --ion-background-color: #f7fafa;
+  --ion-text-color: #1c2526;
+  --ion-font-family:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  // App tokens.
+  --em-brand: var(--ion-color-primary);
+  --em-card-info: #e3f1f6;
+  --em-card-result: #e8f6e3;
+  --em-radius: 16px;
+  --em-touch-target: 56px;
+  --em-content-max-width: 960px;
+}

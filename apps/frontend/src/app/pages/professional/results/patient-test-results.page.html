@@ -1,0 +1,136 @@
+<em-app-header [backTo]="detailUrl()" [showLogout]="true" />
+<ion-content class="ion-padding">
+  <main class="em-page results">
+    <h1>{{ title() }}</h1>
+
+    @if (patient(); as p) {
+      <section class="patient">
+        <p class="name">{{ p.nombre }} {{ p.apellidos }}</p>
+        <dl>
+          <div>
+            <dt>{{ fields.recordId }}</dt>
+            <dd>{{ p.record_id }}</dd>
+          </div>
+          @if (age() !== null) {
+            <div>
+              <dt>{{ fields.edad }}</dt>
+              <dd>{{ years(age() ?? 0) }}</dd>
+            </div>
+          }
+          <div>
+            <dt>{{ fields.sexo }}</dt>
+            <dd>{{ p.sexo }}</dd>
+          </div>
+          <div>
+            <dt>{{ fields.edss }}</dt>
+            <dd>{{ formatEdss(p.EDSS) }}</dd>
+          </div>
+        </dl>
+      </section>
+    }
+
+    @switch (state()) {
+      @case ('loading') {
+        <div class="loading"><ion-spinner name="crescent" /></div>
+      }
+      @case ('error') {
+        <div class="em-banner-warning">
+          <p>{{ t.loadError }}</p>
+          <ion-button (click)="retry()">{{ retryText }}</ion-button>
+        </div>
+      }
+      @case ('ready') {
+        @if (records().length === 0) {
+          <p class="em-readable">{{ t.none }}</p>
+        } @else {
+          <ion-segment
+            class="tabs"
+            [scrollable]="true"
+            [value]="tab()"
+            [attr.aria-label]="t.tabs"
+            (ionChange)="selectTab($event.detail.value)"
+          >
+            <ion-segment-button value="evolution">
+              <ion-label>{{ t.evolution }}</ion-label>
+            </ion-segment-button>
+            @for (item of tabs(); track item.value) {
+              <!-- icon-end: the marker icon must not switch the button to the icon-on-top layout. -->
+              <ion-segment-button [value]="item.value" layout="icon-end">
+                <ion-label>
+                  {{ item.label }}
+                  @if (item.flag === 'pending') {
+                    <ion-icon class="flag pending" name="alert-circle" aria-hidden="true" />
+                    <span class="em-visually-hidden">{{ t.pendingMark }}</span>
+                  } @else if (item.flag === 'drop') {
+                    <ion-icon class="flag drop" name="warning" aria-hidden="true" />
+                    <span class="em-visually-hidden">{{ t.dropMark }}</span>
+                  }
+                </ion-label>
+              </ion-segment-button>
+            }
+          </ion-segment>
+
+          <section class="em-panel info">
+            <h2>{{ t.generalInfo }}</h2>
+            <dl class="em-stats">
+              @if (selectedRecord(); as record) {
+                <div>
+                  <dt>{{ t.testId }}</dt>
+                  <dd>{{ record.test_id }}</dd>
+                </div>
+                <div>
+                  <dt>{{ t.date }}</dt>
+                  <dd class="date">{{ record.date | date: dates.dateTime }}</dd>
+                </div>
+                @if (selectedBvmt(); as bvmtRecord) {
+                  <div>
+                    <dt>{{ t.status }}</dt>
+                    <dd class="date">
+                      {{ bvmtRecord.corrected ? t.bvmt.corrected : t.bvmt.pending }}
+                    </dd>
+                  </div>
+                }
+              } @else {
+                <div>
+                  <dt>{{ t.testsDone }}</dt>
+                  <dd>{{ records().length }}</dd>
+                </div>
+                <div>
+                  <dt>{{ t.firstTest }}</dt>
+                  <dd class="date">{{ records()[0]?.date | date: dates.date }}</dd>
+                </div>
+                <div>
+                  <dt>{{ t.lastTest }}</dt>
+                  <dd class="date">
+                    {{ records()[records().length - 1]?.date | date: dates.date }}
+                  </dd>
+                </div>
+              }
+            </dl>
+          </section>
+
+          @if (pasat(); as list) {
+            <em-pasat-results [records]="list" [testId]="testId()" />
+          } @else if (sdmt(); as list) {
+            <em-sdmt-results [records]="list" [testId]="testId()" (openTest)="openTest($event)" />
+          } @else if (clnt(); as list) {
+            <em-clnt-results [records]="list" [testId]="testId()" />
+          } @else if (cowat(); as list) {
+            <em-cowat-results [records]="list" [testId]="testId()" />
+          } @else if (bvmt(); as list) {
+            <em-bvmt-results
+              [recordId]="patientId()"
+              [records]="list"
+              [testId]="testId()"
+              (corrected)="onBvmtCorrected($event)"
+              (reload)="retry()"
+              (openTest)="openTest($event)"
+            />
+          } @else if (jlo(); as list) {
+            <em-jlo-results [records]="list" [testId]="testId()" />
+          }
+        }
+      }
+    }
+  </main>
+</ion-content>

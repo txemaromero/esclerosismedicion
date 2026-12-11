@@ -1,0 +1,59 @@
+.profile {
+  max-width: 720px;
+}
+
+h1 {
+  font-size: 1.6rem;
+  color: var(--em-brand);
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin-top: 2rem;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  color: var(--ion-text-color);
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .info {
+    grid-template-columns: 1fr;
+
+    dd {
+      margin-bottom: 0.5rem;
+    }
+  }
+}
+
+ion-list {
+  border-radius: var(--em-radius);
+}
+
+ion-input,
+ion-select {
+  font-size: 1.1rem;
+}
+
+.mfa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.reminders .help {
+  color: var(--ion-color-medium-shade);
+}

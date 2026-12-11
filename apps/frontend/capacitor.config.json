@@ -1,0 +1,8 @@
+{
+  "appId": "org.esclerosismedicion.app",
+  "appName": "esclerosismedicion",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

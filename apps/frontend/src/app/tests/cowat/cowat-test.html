@@ -1,0 +1,23 @@
+<div class="cowat">
+  <p class="progress">{{ t.progress(index() + 1, categories().length) }}</p>
+  @if (category(); as current) {
+    <h2 class="category" aria-live="assertive">{{ t.categories[current] }}</h2>
+  }
+  <p class="em-readable say">{{ t.say }}</p>
+
+  @if (micError()) {
+    <p class="em-banner-warning" role="alert">{{ t.micError }}</p>
+  } @else {
+    <p class="listening" aria-hidden="true"><span class="dot"></span> {{ t.listening }}</p>
+  }
+
+  <section class="words" [attr.aria-label]="t.words">
+    @for (word of words(); track $index) {
+      <span class="word">{{ word }}</span>
+    }
+    @for (word of interimWords(); track $index) {
+      <span class="word interim">{{ word }}</span>
+    }
+  </section>
+</div>
+<em-time-bar [remainingSeconds]="remaining()" />
